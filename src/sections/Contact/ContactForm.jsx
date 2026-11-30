@@ -105,22 +105,26 @@ export function ContactForm() {
       )}
 
       {/* Direct Resume & CV Links */}
-      <div className="mt-4 pt-3 border-top border-secondary text-center d-flex justify-content-center gap-2 flex-wrap">
+      <div className="mt-4 pt-3 border-top border-secondary text-center d-flex justify-content-center gap-2 flex-wrap align-items-center">
         <a
-          href="https://docs.google.com/document/d/e/2PACX-1vT0CVm0BnUEz4D95pB2y8HAEVLxfit8E2Jvgz0JVG8l38Oih6chE2NfXXWWal2AhBPPO9PHPXY7hgvS/pub"
+          href="/resume.html"
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-outline-warning btn-sm rounded-pill px-3"
+          className="btn btn-warning btn-sm fw-bold rounded-pill px-3 shadow-sm d-inline-flex align-items-center gap-2 text-dark"
+          title="Open Joshua Parungao's Updated ATS-Compliant Resume"
         >
-          📄 View Resume ↗
+          <i className="bi bi-file-earmark-person-fill text-dark" />
+          <span>View ATS Resume ↗</span>
         </a>
         <a
-          href="https://docs.google.com/document/d/e/2PACX-1vSg11jlvRJMj0LNO4gz43SJrGPqZ-v_K6jY3W-KPIOnceJAhNG_-PnVi-y8paJtxBvA5wZHNMmKEwZw/pub"
+          href="/cv.html"
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-outline-warning btn-sm rounded-pill px-3"
+          className="btn btn-outline-warning btn-sm fw-bold rounded-pill px-3 shadow-sm d-inline-flex align-items-center gap-2 text-warning"
+          title="Open Joshua Parungao's Comprehensive Curriculum Vitae (CV)"
         >
-          📁 View CV ↗
+          <i className="bi bi-file-earmark-text-fill text-warning" />
+          <span>View Curriculum Vitae (CV) ↗</span>
         </a>
       </div>
     </div>

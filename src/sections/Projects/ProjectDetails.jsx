@@ -1,7 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ProjectGallery } from './ProjectGallery';
 import posynctifyLogo from '../../assets/images/projects/posynctify/posynctify-logo.jpg';
 import posynctifyIcon from '../../assets/images/projects/posynctify/posynctify-icon.jpg';
+import syncinLogo from '../../assets/images/projects/syncin/syncin-logo.png';
+import syncinIcon from '../../assets/images/projects/syncin/syncin-icon.png';
+import syncinDashboard from '../../assets/images/projects/syncin/syncin-dashboard.png';
+import uameshLogo from '../../assets/images/projects/uamesh/ua-logo.png';
+import uameshFacade from '../../assets/images/projects/uamesh/uafacade.jpg';
+import oclearLanding from '../../assets/images/projects/oclear/landing-page.png';
 
 export function ProjectDetails({ activeModal, onClose }) {
   if (!activeModal) return null;
@@ -22,18 +28,80 @@ export function ProjectDetails({ activeModal, onClose }) {
     { src: '/src/assets/images/projects/medc/logo.png', alt: 'MedC Logo', caption: 'On-Premise Drugstore POS, Expiry & Stock Controller' }
   ];
 
+  const syncinImages = [
+    { src: syncinLogo, alt: 'Sync In Platform Logo', caption: 'Sync In — Cross-Platform Smart Attendance Management Ecosystem' },
+    { src: syncinDashboard, alt: 'Sync In Desktop Admin Interface', caption: 'Electron Desktop & LAN Session Monitoring Interface' },
+    { src: syncinIcon, alt: 'Sync In Mobile Application Icon', caption: 'React Native & Expo Mobile Client with Real-Time QR Scanner' }
+  ];
+
+  const uameshImages = [
+    { src: uameshLogo, alt: 'UA Mesh Portal Logo', caption: 'UA Mesh — Campus Network Device Authorization & Captive Portal Management' },
+    { src: uameshFacade, alt: 'University of the Assumption Campus', caption: 'University of the Assumption — Office of the Management Information Systems & Services (OMISS)' }
+  ];
+
+  const oclearImages = [
+    { src: oclearLanding, alt: "O'Clear Dental Clinic Web Portal & Booking Interface", caption: "O'Clear Dental Clinic — Web Portal & Online Appointment Scheduling" }
+  ];
+
+  const designImages = [
+    { src: '/image/LOGO/jm.png', alt: 'JM Logo Design', caption: 'JM Brand Identity & Vector Emblem', category: 'Logos' },
+    { src: '/image/LOGO/solar crest logo.png', alt: 'Solar Crest Logo', caption: 'Solar Crest Corporate Branding', category: 'Logos' },
+    { src: '/image/LOGO/jm perfume logo.jpg', alt: 'JM Perfume Logo', caption: 'JM Perfume Luxury Product Identity', category: 'Logos' },
+    { src: '/image/LOGO/RB8.png', alt: 'RB8 Esports Logo', caption: 'RB8 Esports & Gaming Team Insignia', category: 'Logos' },
+    { src: '/image/basketball/prenup.jpg', alt: 'Prenup Photography 1', caption: 'Creative Photography & Color Grading', category: 'Photography' },
+    { src: '/image/basketball/prenup2.jpg', alt: 'Prenup Photography 2', caption: 'Professional Portrait & Lighting Artistry', category: 'Photography' },
+    { src: '/image/shot.jpg', alt: 'Ocean Silhouette Shot', caption: 'Cinematic Landscape & Travel Photography', category: 'Photography' },
+    { src: '/image/basketball/bossj.jpg', alt: 'Sports Action Photography', caption: 'High-Speed Action & Sports Coverage', category: 'Photography' },
+    { src: '/image/basketball/aldana.jpg', alt: 'Player Profile & Motion Shot', caption: 'Athletic Event & Candid Motion Grading', category: 'Photography' },
+    { src: '/image/PRESENTATION BC.jpg', alt: 'Business Card Presentation', caption: 'Corporate Business Card Mockup & Stationery', category: 'Print & Branding' },
+    { src: '/image/PRESENTATION SOLAR CREST BC.jpg', alt: 'Solar Crest Stationery', caption: 'Solar Crest Executive Identity Kit', category: 'Print & Branding' },
+    { src: '/image/PRESENTATION copy.jpg', alt: 'Brand Presentation Deck', caption: 'Marketing Layout & Print Collateral', category: 'Print & Branding' },
+    { src: '/image/SABON/SABON SIGNAGE.jpg', alt: 'Sabon Store Signage', caption: 'Commercial Storefront Signage & Outdoor Advertising', category: 'Packaging & FMCG' },
+    { src: '/image/SABON/SABON JR.jpg', alt: 'Sabon Jr Product Line', caption: 'Retail Product Line Packaging & Character Branding', category: 'Packaging & FMCG' },
+    { src: '/image/SABON/REFILL REVOLUTION.jpg', alt: 'Refill Revolution Campaign', caption: 'Eco-Friendly Campaign Poster & Promotion', category: 'Print & Branding' },
+    { src: '/image/SABON/PRICELIST.jpg', alt: 'Retail Product Price Board', caption: 'Commercial Price Board & Hierarchy Layout', category: 'Print & Branding' },
+    { src: '/image/SABON/PARTNER.jpg', alt: 'Franchise & Dealership Poster', caption: 'B2B Franchise & Dealership Marketing Poster', category: 'Print & Branding' },
+    { src: '/image/SABON/OPENING.jpg', alt: 'Grand Opening Announcement', caption: 'Grand Opening Event Promotional Art', category: 'Print & Branding' },
+    { src: '/image/SABON/DIY KIT POSTER copy.jpg', alt: 'DIY Soap Kit Poster Guide', caption: 'Consumer Product Education & Step-by-Step Guide', category: 'Print & Branding' },
+    { src: '/image/poster son et sa.jpg', alt: 'Son et Lumière Event Poster', caption: 'Concert & Theatrical Event Poster Production', category: 'Print & Branding' },
+    { src: '/image/SABON/DW.jpg', alt: 'Dishwashing Liquid Label', caption: 'Consumer FMCG Bottle Label & Regulatory Typography', category: 'Packaging & FMCG' },
+    { src: '/image/SABON/LB.jpg', alt: 'Liquid Bleach Label', caption: 'Commercial Chemical Packaging & Hazard Symbol Layout', category: 'Packaging & FMCG' },
+    { src: '/image/SABON/HANDSOAP.jpg', alt: 'Antibacterial Hand Soap Packaging', caption: 'Sanitary Product Packaging & Minimalist Aesthetic', category: 'Packaging & FMCG' },
+    { src: '/image/SABON/LD copy.jpg', alt: 'Liquid Detergent Label Design', caption: 'Heavy-Duty Liquid Detergent Branding & Packaging', category: 'Packaging & FMCG' },
+    { src: '/image/SABON/FABCON BLACK copy.jpg', alt: 'Fabric Conditioner Mystique Label', caption: 'Premium Line Fabric Softener Bottle Decal', category: 'Packaging & FMCG' },
+    { src: '/image/SABON/FABCON.jpg', alt: 'Fabric Conditioner Standard Label', caption: 'Volume Packaging & Print-Ready Production File', category: 'Packaging & FMCG' },
+    { src: '/image/SABON/BARETA.jpg', alt: 'Bar Detergent Wrap', caption: 'FMCG Soap Bar Packaging Box & Foil Wrapper', category: 'Packaging & FMCG' },
+    { src: '/image/BAR.jpg', alt: 'Bar Soap Packaging Mockup', caption: '3D Mockup Visualization & Package Prototyping', category: 'Packaging & FMCG' },
+    { src: "/image/'91.png", alt: "'91 Apparel & Graphic Art", caption: 'Streetwear Apparel Typography & Merch Illustration', category: 'Print & Branding' },
+    { src: '/image/cover copy.jpg', alt: 'Editorial & Portfolio Cover Art', caption: 'Editorial Cover Art, Magazine Typography & Layout', category: 'Print & Branding' }
+  ];
+
+  const [designIndex, setDesignIndex] = useState(0);
+  const [designCategory, setDesignCategory] = useState('All');
+
+  const filteredDesignImages = designCategory === 'All'
+    ? designImages
+    : designImages.filter((item) => item.category === designCategory);
+
+  const safeDesignIndex = Math.min(designIndex, Math.max(0, filteredDesignImages.length - 1));
+  const currentDesignItem = filteredDesignImages[safeDesignIndex];
+
   return (
     <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.85)', zIndex: 1055 }}>
       <div className="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div className="modal-content bg-black text-light border border-warning shadow-lg">
           <div className="modal-header border-bottom border-secondary d-flex justify-content-between align-items-center">
             <div>
-              <span className="badge bg-warning text-dark fw-bold mb-1">ENTERPRISE SYSTEM ARCHITECTURE</span>
+              <span className="badge bg-warning text-dark fw-bold mb-1">
+                {activeModal === 'design' ? 'CREATIVE DIRECTION & MULTIMEDIA DESIGN' : 'ENTERPRISE SYSTEM ARCHITECTURE'}
+              </span>
               <h4 className="modal-title text-warning fw-bold mb-0">
                 {activeModal === 'posynctify' && 'POSynctify — Cloud Point of Sale & Universal Business Management Platform'}
                 {activeModal === 'arunafeltz' && 'Arunafeltz — Enterprise Multi-Branch Cloud POS, Serial Lifecycle & Computer Store ERP'}
                 {activeModal === 'medc' && 'MedC — Enterprise LAN-Based Drugstore POS, Expiry Tracking & Inventory ERP'}
-                {activeModal === 'systems' && 'Software & System Development (Capstone & Projects)'}
+                {activeModal === 'syncin' && 'Sync In — Cross-Platform Smart Attendance & Session Management Ecosystem'}
+                {activeModal === 'uamesh' && 'UA Mesh — Campus Network Device Authorization Portal & AI MAC Validator'}
+                {activeModal === 'oclear' && "O'Clear Dental Clinic — Enterprise Practice Management, POS, EHR & Patient Portal"}
                 {activeModal === 'design' && 'Comprehensive Profile in Editing, Design, and Photography'}
               </h4>
             </div>
@@ -294,7 +362,7 @@ export function ProjectDetails({ activeModal, onClose }) {
                   <h6 className="text-warning fw-bold mb-2"><i className="bi bi-cloud-check-fill me-2"></i>Cloud &amp; Offline Sync Topology</h6>
                   <div className="p-3 rounded bg-black border border-secondary text-center">
                     <pre className="text-warning small mb-0 font-monospace" style={{ lineHeight: 1.4, overflowX: 'auto', textAlign: 'left', display: 'inline-block' }}>
-{`+---------------------------------------------------------------------------------------------------+
+                      {`+---------------------------------------------------------------------------------------------------+
 |                        POSYNCTIFY DISTRIBUTED HYBRID CLOUD & OFFLINE TOPOLOGY                     |
 +---------------------------------------------------------------------------------------------------+
                                                    |
@@ -337,6 +405,18 @@ export function ProjectDetails({ activeModal, onClose }) {
                     <p className="text-white-50 small mb-0">
                       The custom ERP manages the entire hardware computer lifecycle: serialized barcode tracking from purchase order ingestion down to counter sale, automated warranty slip dispatch, technician diagnostic repair orders, and multi-branch inventory transfers.
                     </p>
+
+                    {/* Verified Client & Business Ownership Callout */}
+                    <div className="mt-3 p-3 rounded bg-black border border-warning d-flex align-items-center gap-3">
+                      <i className="bi bi-patch-check-fill text-warning fs-3 flex-shrink-0" />
+                      <div>
+                        <div className="text-warning fw-bold small text-uppercase">Verified Client &amp; Enterprise Owner</div>
+                        <div className="text-light fw-bold">Mylene Bambie Malit <span className="badge bg-warning text-dark ms-2">Owner / Client</span></div>
+                        <div className="text-white-50 small">
+                          Businesswoman &bull; Contact: <a href="tel:09190808975" className="text-warning text-decoration-none fw-semibold">0919-080-8975</a>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   <div className="col-md-4">
                     <div className="p-3 rounded bg-dark border border-secondary">
@@ -380,6 +460,19 @@ export function ProjectDetails({ activeModal, onClose }) {
                         <p className="text-white-50 small mb-0">
                           High-throughput pharmaceutical retail hub operating mission-critical inventory, batch expiry quarantine, and rapid cashier counters across physical store terminals.
                         </p>
+                        {/* Verified Store Owner Callout */}
+                        <div className="mt-2.5 p-2 rounded bg-black border border-info d-flex align-items-center gap-2">
+                          <i className="bi bi-patch-check-fill text-info fs-5 flex-shrink-0" />
+                          <div className="text-start">
+                            <div className="d-flex align-items-center gap-2">
+                              <span className="text-light fw-bold" style={{ fontSize: '0.85rem' }}>Shiem Mas Sison</span>
+                              <span className="badge bg-info text-dark fw-bold" style={{ fontSize: '0.65rem' }}>Owner / Client</span>
+                            </div>
+                            <div className="text-white-50" style={{ fontSize: '0.75rem' }}>
+                              Businessman &bull; Contact: <a href="tel:09615413646" className="text-info text-decoration-none fw-semibold">0961-541-3646</a>
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </div>
                     <div className="p-2 text-center bg-dark border-top border-secondary">
@@ -744,7 +837,7 @@ export function ProjectDetails({ activeModal, onClose }) {
                   <h6 className="text-info fw-bold mb-2"><i className="bi bi-diagram-3-fill me-2"></i>On-Premise LAN Network Topology</h6>
                   <div className="p-3 rounded bg-black border border-secondary text-center">
                     <pre className="text-info small mb-0 font-monospace" style={{ lineHeight: 1.4, overflowX: 'auto', textAlign: 'left', display: 'inline-block' }}>
-{`+---------------------------------------------------------------------------------------------------+
+                      {`+---------------------------------------------------------------------------------------------------+
 |                            MEDC PHARMACY ON-PREMISE LOCAL AREA NETWORK                            |
 |                               (Isolated Gigabit Switch / Store Router)                            |
 +---------------------------------------------------------------------------------------------------+
@@ -775,32 +868,970 @@ export function ProjectDetails({ activeModal, onClose }) {
               </div>
             )}
 
-            {activeModal === 'systems' && (
+            {/* SYNC IN FULL ARCHITECTURAL SPECIFICATION */}
+            {activeModal === 'syncin' && (
               <div>
-                <h5 className="text-warning fw-bold mb-2">Software &amp; System Development (Capstone &amp; Projects)</h5>
-                <p className="text-white-50 small mb-3">
-                  Comprehensive breakdown of custom software architectures, distributed client-server applications, relational database schemas, and academic capstone engineering achievements.
-                </p>
-                <div className="p-3 rounded bg-dark border border-secondary">
-                  <h6 className="text-warning fw-bold">Engineering Disciplines:</h6>
-                  <p className="text-light small mb-0">
-                    Full-Stack Web Applications, LAN Desktop Systems, Real-Time Hardware Interfacing, and Enterprise Database Administration.
+                <ProjectGallery id="syncinCarousel" images={syncinImages} />
+
+                {/* Active Institutional Production Deployment Callout */}
+                <div className="p-3 mb-4 rounded bg-dark border border-success shadow-sm">
+                  <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                      <div className="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                        <span className="badge bg-success text-white fw-bold">
+                          <i className="bi bi-patch-check-fill me-1"></i>ACTIVE PRODUCTION DEPLOYMENT
+                        </span>
+                        <span className="badge bg-danger text-white fw-bold">UNIVERSITY OF THE ASSUMPTION</span>
+                        <span className="badge bg-dark border border-secondary text-secondary">Department of Information Technology</span>
+                      </div>
+                      <h5 className="text-success fw-bold mb-1">Live Campus Operations &amp; Institutional Event Management</h5>
+                      <p className="small text-white-50 mb-0">
+                        Sync In is an actively deployed production attendance platform officially utilized by the <strong>Department of Information Technology (IT Department)</strong> and deployed across institutional university events, departmental seminars, and faculty sessions at the <strong>University of the Assumption (UA)</strong>.
+                      </p>
+                    </div>
+                    <div className="flex-shrink-0 text-md-end d-flex flex-column gap-2">
+                      <a
+                        href="https://syncin.ua-cit.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-success fw-bold btn-sm d-inline-flex align-items-center justify-content-center gap-1.5"
+                      >
+                        <i className="bi bi-box-arrow-up-right"></i>
+                        <span>Launch Web App ↗</span>
+                      </a>
+                      <a
+                        href="https://drive.google.com/drive/u/0/folders/1lhS19P6QrQW9lFaqE8Ct1OL_rPzquQJ4"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-outline-warning btn-sm d-inline-flex align-items-center justify-content-center gap-1.5"
+                      >
+                        <i className="bi bi-download"></i>
+                        <span>Download .EXE &amp; .APK ↗</span>
+                      </a>
+                      <span className="badge bg-black border border-success text-success p-1 font-monospace" style={{ fontSize: '0.75rem' }}>
+                        <i className="bi bi-geo-alt-fill me-1"></i>Campus Deployed &bull; Multi-Event Kiosk
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Physical Production Storefront & Identity Banner */}
+                <div className="mb-4 text-center">
+                  <div
+                    className="position-relative overflow-hidden rounded-3 border border-warning shadow d-inline-block w-100"
+                    style={{ maxWidth: '820px', backgroundColor: '#050b14' }}
+                  >
+                    <div className="p-4 d-flex flex-column flex-sm-row align-items-center justify-content-center gap-4">
+                      <img
+                        src={syncinLogo}
+                        className="img-fluid rounded"
+                        style={{ maxHeight: '170px', objectFit: 'contain', filter: 'drop-shadow(0 0 20px rgba(244, 201, 0, 0.35))' }}
+                        alt="Sync In Smart Attendance Ecosystem"
+                      />
+                      <div className="text-start">
+                        <span className="badge bg-warning text-dark fw-bold mb-2">INSTITUTIONAL PRODUCTION PLATFORM (UA)</span>
+                        <h4 className="text-white fw-bold mb-1">Sync In Platform Ecosystem</h4>
+                        <div className="text-warning small fw-bold mb-2">
+                          <i className="bi bi-diagram-3 me-1"></i>Cross-Platform Smart Attendance &amp; Event Session Management Suite
+                        </div>
+                        <p className="text-white-50 small mb-0">
+                          Automated, paperless attendance ecosystem bridging dynamic QR code projection on local desktop clients with instant smartphone camera validation, Google Single Sign-On (SSO), and live cloud audit reconciliation across UA events.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="p-2 text-center bg-dark border-top border-secondary">
+                      <span className="text-warning small fw-bold">
+                        <i className="bi bi-shield-check me-1"></i>Active at University of the Assumption: IT Department Sessions &bull; Campus Seminars &bull; Academic Assemblies
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Engineering Ownership Breakdown */}
+                <div className="p-3 mb-4 rounded bg-dark border border-warning">
+                  <h5 className="text-warning fw-bold mb-2">
+                    <i className="bi bi-person-badge-fill me-2"></i>Engineering Ownership &amp; System Responsibilities
+                  </h5>
+                  <div className="row g-3">
+                    <div className="col-md-6">
+                      <div className="p-3 rounded bg-black border border-primary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <span className="badge bg-primary text-white fw-bold">PRIMARY LEAD DEVELOPER</span>
+                          <span className="badge bg-secondary">Mobile &amp; Desktop/LAN Apps</span>
+                        </div>
+                        <h6 className="text-white fw-bold mb-2">Lead Client-Side Architecture</h6>
+                        <ul className="text-white-50 small mb-0 ps-3">
+                          <li><strong>Mobile App (React Native &amp; Expo):</strong> Full end-to-end development of Faculty and Admin mobile interfaces, real-time camera QR scanner with deep linking, Google SSO, SecureStore authentication tokens, and on-device PDF report exports.</li>
+                          <li className="mt-2"><strong>Desktop / LAN Suite (Electron &amp; React):</strong> Complete engineering of the admin desktop kiosk app, native hardware-encrypted credential management (`safeStorage`), dynamic attendance QR code display generation, and NSIS Windows installer distribution.</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div className="col-md-6">
+                      <div className="p-3 rounded bg-black border border-secondary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <span className="badge bg-dark border border-secondary text-white fw-bold">CONTRIBUTING DEVELOPER</span>
+                          <span className="badge bg-secondary">Backend API &amp; Web Dashboard</span>
+                        </div>
+                        <h6 className="text-white fw-bold mb-2">Collaborative Full-Stack Integration</h6>
+                        <ul className="text-white-50 small mb-0 ps-3">
+                          <li><strong>Backend API (Django REST Framework):</strong> Collaborated on API design, request serialization, JWT token verification flows, database models for attendance sessions, and endpoints consumed by client devices.</li>
+                          <li className="mt-2"><strong>Web Administration Portal:</strong> Contributed to the administrative React web dashboard for cross-device consistency, data verification, and cloud reporting parity.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3 Core System Architecture Modules */}
+                <div className="mb-4">
+                  <h5 className="text-warning fw-bold mb-3">
+                    <i className="bi bi-layers-fill me-2"></i>3 Specialized Platform Modules
+                  </h5>
+                  <div className="row g-3">
+                    {/* Module 1: Mobile */}
+                    <div className="col-lg-4">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <i className="bi bi-phone-fill text-warning fs-5"></i>
+                          <h6 className="text-warning fw-bold mb-0">1. Mobile Client (Lead Dev)</h6>
+                        </div>
+                        <span className="badge bg-primary text-white mb-2">React Native • Expo • TypeScript</span>
+                        <p className="text-white-50 small mb-2">
+                          Engineered for instant, contactless attendance logging across academic faculties and administrative events:
+                        </p>
+                        <ul className="text-light small ps-3 mb-0">
+                          <li><strong>Camera QR Scanner:</strong> Sub-second barcode capture utilizing <code>expo-camera</code> and deep link routing (<code>scan/[token]</code>).</li>
+                          <li><strong>Google SSO &amp; Auth:</strong> Enterprise OAuth sign-in with secure credential caching via <code>expo-secure-store</code>.</li>
+                          <li><strong>Dual-Role Navigation:</strong> Dedicated views for Faculty (scan, history, profile) and Admin (session creation, scan metrics).</li>
+                          <li><strong>On-Device PDF Export:</strong> Instant document generation and sharing using <code>expo-print</code> and <code>expo-sharing</code>.</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Module 2: Desktop */}
+                    <div className="col-lg-4">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <i className="bi bi-display-fill text-warning fs-5"></i>
+                          <h6 className="text-warning fw-bold mb-0">2. Desktop LAN Kiosk (Lead Dev)</h6>
+                        </div>
+                        <span className="badge bg-info text-dark mb-2">Electron • React 19 • SafeStorage</span>
+                        <p className="text-white-50 small mb-2">
+                          Admin-only on-premise attendance kiosk designed for classroom monitors and event organizers:
+                        </p>
+                        <ul className="text-light small ps-3 mb-0">
+                          <li><strong>OS-Level Token Security:</strong> Uses Electron's native <code>safeStorage</code> for hardware-encrypted admin authentication tokens.</li>
+                          <li><strong>Dynamic Interval QR Projection:</strong> Real-time projection displaying short-lived QR codes with countdown timers for rapid mobile check-ins.</li>
+                          <li><strong>Session Governance:</strong> Start, pause, lock, and close attendance sessions with live headcounts.</li>
+                          <li><strong>Windows NSIS Packaging:</strong> Standalone installer compiled with <code>electron-builder</code> for zero-dependency deployment.</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Module 3: Backend & Web */}
+                    <div className="col-lg-4">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <i className="bi bi-cloud-check-fill text-warning fs-5"></i>
+                          <h6 className="text-warning fw-bold mb-0">3. Backend &amp; Web (Contributor)</h6>
+                        </div>
+                        <span className="badge bg-secondary mb-2">Django REST • Python • PostgreSQL</span>
+                        <p className="text-white-50 small mb-2">
+                          Centralized data synchronization and institutional management backbone:
+                        </p>
+                        <ul className="text-light small ps-3 mb-0">
+                          <li><strong>RESTful API Pipeline:</strong> Python &amp; Django REST Framework managing session tokens, user profiles, and timestamps.</li>
+                          <li><strong>DSA Cryptographic Signing:</strong> Digital Signature Algorithm signing canonical payloads with private keys for tamper detection.</li>
+                          <li><strong>Web Admin Dashboard:</strong> React 19 interface enabling institutional administrators to review attendance analytics.</li>
+                          <li><strong>API Contract Alignment:</strong> Co-designed endpoints ensuring consistent data payloads across mobile and desktop.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Cryptographic Integrity & Anti-Tamper Security Architecture */}
+                <div className="p-3 mb-4 rounded bg-dark border border-info shadow-sm">
+                  <div className="d-flex align-items-center gap-2 mb-2 flex-wrap">
+                    <span className="badge bg-info text-dark fw-bold">
+                      <i className="bi bi-shield-lock-fill me-1"></i>CRYPTOGRAPHIC DEFENSE &amp; ZERO-TAMPER ENGINE
+                    </span>
+                    <span className="badge bg-warning text-dark fw-bold">DSA SHA-256 DIGITAL SIGNATURES</span>
+                    <span className="badge bg-danger text-white fw-bold">DYNAMIC INTERVAL QR (ANTI-PROXY)</span>
+                  </div>
+                  <h5 className="text-info fw-bold mb-2">How Sync In Prevents Replay Attacks &amp; Database Tampering</h5>
+                  <p className="text-white-50 small mb-3">
+                    Institutional attendance integrity requires eliminating both live scanning fraud (students forwarding screenshots of QR codes to absent peers) and retrospective database tampering (unauthorized alterations to attendance records or timestamps).
                   </p>
+
+                  <div className="row g-3">
+                    {/* Security Pillar 1 */}
+                    <div className="col-md-6">
+                      <div className="p-3 rounded bg-black border border-warning h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <i className="bi bi-arrow-repeat text-warning fs-5"></i>
+                          <h6 className="text-warning fw-bold mb-0">1. Server-Enforced Dynamic Interval QR Rotation</h6>
+                        </div>
+                        <p className="text-white-50 small mb-2">
+                          <strong>The Anti-Proxy Defense:</strong> Rather than using static session QR codes that can be photographed and forwarded across Messenger or Viber, Sync In implements server-enforced rolling QR tokens.
+                        </p>
+                        <ul className="text-light small ps-3 mb-0">
+                          <li><strong>Rolling Expiry Windows:</strong> Session QR codes automatically rotate after a strictly configured server interval (e.g., 15–30 seconds) governed by <code>rotate_session_qr_if_expired</code>.</li>
+                          <li><strong>Instant Invalidation:</strong> Once a countdown window elapses, the expired token is permanently invalidated. Scanning a shared screenshot triggers <code>"QR token has expired. Please scan the latest QR code."</code></li>
+                          <li><strong>Physical Presence Guarantee:</strong> Narrows scan opportunities exclusively to physically present attendees viewing the live projected desktop client.</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Security Pillar 2 */}
+                    <div className="col-md-6">
+                      <div className="p-3 rounded bg-black border border-info h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <i className="bi bi-key-fill text-info fs-5"></i>
+                          <h6 className="text-info fw-bold mb-0">2. Asymmetric DSA (SHA-256) Digital Signatures</h6>
+                        </div>
+                        <p className="text-white-50 small mb-2">
+                          <strong>The Anti-Tamper Cryptographic Seal:</strong> The backend implements the Digital Signature Algorithm (DSA) via Python's <code>cryptography</code> hazmat primitives to seal every record.
+                        </p>
+                        <ul className="text-light small ps-3 mb-0">
+                          <li><strong>Canonical Payload Construction:</strong> Every valid scan compiles canonical metadata (<code>user_id</code>, <code>email</code>, <code>session_id</code>, <code>attendance_type</code>, <code>timestamp</code>) signed with the server's private key.</li>
+                          <li><strong>Isolated Private Key:</strong> The signing key (<code>DSA_PRIVATE_KEY</code>) resides exclusively on the backend server and never leaves the server boundary.</li>
+                          <li><strong>Public-Key Verification:</strong> Anyone auditing records can verify integrity via <code>verify_payload_signature()</code> with the public key. Any database tampering or log manipulation immediately breaks the mathematical signature.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* System Topology Diagram */}
+                <div className="p-3 mb-4 rounded bg-dark border border-warning">
+                  <h6 className="text-warning fw-bold mb-2">
+                    <i className="bi bi-diagram-3-fill me-2"></i>Multi-Platform System Topology
+                  </h6>
+                  <div className="p-3 rounded bg-black border border-secondary text-center">
+                    <pre className="text-warning small mb-0 font-monospace" style={{ lineHeight: 1.4, overflowX: 'auto', textAlign: 'left', display: 'inline-block' }}>
+                      {`+---------------------------------------------------------------------------------------------------+
+|                        SYNC IN CROSS-PLATFORM ATTENDANCE SYSTEM TOPOLOGY                          |
++---------------------------------------------------------------------------------------------------+
+                                                   |
+         +-----------------------------------------+-----------------------------------------+
+         |                                                                                   |
+         v                                                                                   v
++--------------------------------------------------+               +--------------------------------------------------+
+|           MOBILE CLIENT (LEAD DEV)               |               |         DESKTOP / LAN KIOSK (LEAD DEV)           |
+|  Stack: React Native, Expo, TypeScript           |               |  Stack: Electron, React 19, Vite, SafeStorage    |
+|  Roles: Faculty & Administrator Mobile Suite     |               |  Role:  Dedicated Administrative Workstation     |
+|                                                  |               |                                                  |
+|  [ Features ]                                    |               |  [ Features ]                                    |
+|  • Contactless QR Scanner (expo-camera)          |               |  • Dynamic Interval QR Code Projection (Rolling)|
+|  • Deep Linking (scan/[token])                   |  Scans Rolling|  • Hardware-Level Encryption (safeStorage)        |
+|  • Google OAuth SSO & SecureStore Tokens         |  Token (15-30s|  • Real-Time Active Session Monitor & Lock       |
+|  • Local PDF Attendance Report & Sharing         | ------------> |  • Anti-Proxy Countdown Window & LAN Session     |
++--------------------------------------------------+               +--------------------------------------------------+
+         |                                                                                   |
+         | Authenticated REST API Calls                                                      | Administrative API Actions
+         +-----------------------------------------+-----------------------------------------+
+                                                   |
+                                                   v
+                         +---------------------------------------------------+
+                         |           BACKEND & CLOUD API (CONTRIBUTOR)       |
+                         |  Stack: Django REST Framework, Python 3           |
+                         |                                                   |
+                         |  • Asymmetric DSA (SHA-256) Digital Signatures    |
+                         |  • Server-Enforced Rolling QR Interval Rotation   |
+                         |  • Tamper Detection & Public-Key Verification     |
+                         |  • Relational PostgreSQL / SQLite Storage         |
+                         |  • Institutional Department & User Governance     |
+                         +---------------------------------------------------+
+                                                   |
+                                                   v
+                         +---------------------------------------------------+
+                         |         WEB ADMINISTRATION (CONTRIBUTOR)          |
+                         |  Stack: React 19, Vite, Tailwind CSS              |
+                         |  Role:  Institution-Wide Analytics & Audit Logs   |
+                         +---------------------------------------------------+`}
+                    </pre>
+                  </div>
+                </div>
+
+                {/* Technical Specifications */}
+                <div className="p-3 rounded bg-dark border border-secondary">
+                  <h6 className="text-warning fw-bold mb-2">
+                    <i className="bi bi-gear-wide-connected me-2"></i>Full Technical Stack Specifications
+                  </h6>
+                  <div className="row g-2 small">
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Mobile Framework:</strong> React Native 0.86, Expo SDK 57, Expo Router, TypeScript</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Desktop Runtime:</strong> Electron 39, React 19, Vite, Electron Builder (NSIS)</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Cryptographic Engine:</strong> DSA (Digital Signature Algorithm with SHA-256), Python Hazmat Cryptography</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Anti-Proxy Security:</strong> Server-Enforced Dynamic Interval QR Rotation (Anti-Screenshot/Anti-Replay)</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Backend Architecture:</strong> Python, Django REST Framework, ASGI/WSGI Core</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Database:</strong> PostgreSQL / SQLite Relational Audit Trail</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Authentication:</strong> Google OAuth 2.0 SSO, JWT Bearer, Expo SecureStore, Electron SafeStorage</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Document Engine:</strong> Expo Print (HTML to PDF), Native OS File Sharing</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* UA MESH CAMPUS NETWORK DEVICE AUTHORIZATION PORTAL */}
+            {activeModal === 'uamesh' && (
+              <div>
+                <ProjectGallery id="uameshCarousel" images={uameshImages} />
+
+                {/* Active Institutional Production Deployment Callout */}
+                <div className="p-3 mb-4 rounded bg-dark border border-success shadow-sm">
+                  <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                      <div className="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                        <span className="badge bg-success text-white fw-bold">
+                          <i className="bi bi-patch-check-fill me-1"></i>ACTIVE PRODUCTION DEPLOYMENT
+                        </span>
+                        <span className="badge bg-danger text-white fw-bold">UNIVERSITY OF THE ASSUMPTION</span>
+                        <span className="badge bg-dark border border-secondary text-secondary">OMISS (Office of the MIS &amp; Services)</span>
+                      </div>
+                      <h5 className="text-success fw-bold mb-1">Live Campus Wi-Fi Authorization &amp; pfSense Captive Portal Management</h5>
+                      <p className="small text-white-50 mb-0">
+                        UA Mesh is the official campus network device authorization and captive portal access management portal engineered for the <strong>University of the Assumption (OMISS)</strong>. Automating physical Wi-Fi MAC extraction, institutional ID validation via multimodal Google Gemini Vision AI, and 1-click pfSense firewall synchronization for campus-wide network compliance.
+                      </p>
+                    </div>
+                    <div className="flex-shrink-0 text-md-end d-flex flex-column gap-2">
+                      <a
+                        href="https://uamesh.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-warning fw-bold text-dark d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 text-nowrap shadow"
+                      >
+                        <i className="bi bi-shield-lock-fill"></i>
+                        <span>Launch Live Portal ↗</span>
+                      </a>
+                      <span className="badge bg-black border border-success text-success p-2 font-monospace">
+                        <i className="bi bi-broadcast me-1"></i>Live on Vercel &amp; Render Cloud
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Evaluator Preset Accounts Callout */}
+                  <div className="mt-3 p-2.5 rounded bg-black border border-secondary small">
+                    <div className="d-flex align-items-center gap-2 mb-1 text-warning fw-bold">
+                      <i className="bi bi-key-fill"></i>
+                      <span>Preset Evaluator Demonstration Credentials (Ready for Instant Login):</span>
+                    </div>
+                    <div className="row g-2 text-white-50 font-monospace" style={{ fontSize: '0.82rem' }}>
+                      <div className="col-md-6">
+                        <div className="p-2 rounded bg-dark border border-secondary">
+                          <span className="badge bg-danger text-white me-2">ROLE: ROOT SUPERADMIN</span>
+                          <div><strong>Username / Email:</strong> <span className="text-warning">root@ua.edu.ph</span></div>
+                          <div><strong>Password:</strong> <span className="text-warning">Admin12345!</span></div>
+                        </div>
+                      </div>
+                      <div className="col-md-6">
+                        <div className="p-2 rounded bg-dark border border-secondary">
+                          <span className="badge bg-primary text-white me-2">ROLE: STUDENT / FACULTY SSO</span>
+                          <div><strong>Auth Provider:</strong> <span className="text-warning">Google Workspace OAuth 2.0</span></div>
+                          <div><strong>Restricted Domain:</strong> <span className="text-warning">@ua.edu.ph Institutional Emails</span></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="d-flex gap-3 mt-2 flex-wrap text-white-50 small">
+                      <div>
+                        <strong>Frontend:</strong> <a href="https://uamesh.vercel.app" target="_blank" rel="noreferrer" className="text-warning">uamesh.vercel.app</a>
+                      </div>
+                      <div>
+                        <strong>Backend API:</strong> <a href="https://uamesh-backend.onrender.com" target="_blank" rel="noreferrer" className="text-warning">uamesh-backend.onrender.com</a>
+                      </div>
+                      <div>
+                        <strong>Frontend Repo:</strong> <a href="https://github.com/JoshuaParungao/uamesh" target="_blank" rel="noreferrer" className="text-warning">github.com/JoshuaParungao/uamesh</a>
+                      </div>
+                      <div>
+                        <strong>Backend Repo:</strong> <a href="https://github.com/JoshuaParungao/uamesh-backend" target="_blank" rel="noreferrer" className="text-warning">github.com/JoshuaParungao/uamesh-backend</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Physical Storefront & Identity Banner */}
+                <div className="mb-4 text-center">
+                  <div
+                    className="position-relative overflow-hidden rounded-3 border border-warning shadow d-inline-block w-100"
+                    style={{ maxWidth: '820px', backgroundColor: '#050b14' }}
+                  >
+                    <div className="p-4 d-flex flex-column flex-sm-row align-items-center justify-content-center gap-4">
+                      <img
+                        src={uameshLogo}
+                        className="img-fluid rounded"
+                        style={{ maxHeight: '160px', objectFit: 'contain', filter: 'drop-shadow(0 0 20px rgba(244, 201, 0, 0.35))' }}
+                        alt="UA Mesh Campus Network Portal"
+                      />
+                      <div className="text-start">
+                        <span className="badge bg-warning text-dark fw-bold mb-2">INSTITUTIONAL PRODUCTION PLATFORM (UA OMISS)</span>
+                        <h4 className="text-white fw-bold mb-1">UA Mesh Platform Ecosystem</h4>
+                        <div className="text-warning small fw-bold mb-2">
+                          <i className="bi bi-shield-check me-1"></i>Campus Network Device Authorization &amp; Multimodal AI Vision MAC Validator
+                        </div>
+                        <p className="text-white-50 small mb-0">
+                          Production captive portal access control platform engineered for the University of the Assumption. Eliminates user typographical errors with Google Gemini Vision AI, enforces RFC 7042 randomized MAC compliance, manages academic semester cycles, and accelerates network firewall authorization.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="p-2 text-center bg-dark border-top border-secondary">
+                      <span className="text-warning small fw-bold">
+                        <i className="bi bi-router-fill me-1"></i>Active at University of the Assumption: Campus Wi-Fi Authorization &bull; Captive Portal Gateways &bull; pfSense Network Firewall Integration
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Engineering Ownership Breakdown */}
+                <div className="p-3 mb-4 rounded bg-dark border border-warning">
+                  <h5 className="text-warning fw-bold mb-2">
+                    <i className="bi bi-person-badge-fill me-2"></i>Engineering Ownership &amp; System Responsibilities
+                  </h5>
+                  <div className="row g-3">
+                    <div className="col-md-6">
+                      <div className="p-3 rounded bg-black border border-primary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <span className="badge bg-primary text-white fw-bold">PRIMARY LEAD ARCHITECT &amp; DEVELOPER</span>
+                          <span className="badge bg-secondary">Full-Stack Cloud &amp; AI Integration</span>
+                        </div>
+                        <h6 className="text-white fw-bold mb-2">Full-Stack Architecture &amp; AI Pipeline</h6>
+                        <ul className="text-white-50 small mb-0 ps-3">
+                          <li><strong>Multimodal AI Vision Pipeline:</strong> Engineered automated screenshot OCR with Google Gemini 2.5 Flash / 2.0 Flash to extract physical Wi-Fi MAC addresses and student/employee ID credentials with zero manual input.</li>
+                          <li className="mt-2"><strong>Client-Side Modernization (React 19 &amp; Vite):</strong> Designed high-density, responsive portals with Tailwind CSS, Lucide icons, locked-field form controls, and live device telemetry.</li>
+                          <li className="mt-2"><strong>Backend API &amp; Transact SQL (Express 5 &amp; Prisma):</strong> Built RESTful backend handling device quotas, semester archives, Scrypt authentication, and audit trails.</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div className="col-md-6">
+                      <div className="p-3 rounded bg-black border border-secondary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <span className="badge bg-dark border border-secondary text-white fw-bold">NETWORK &amp; SECURITY SPECIALIST</span>
+                          <span className="badge bg-secondary">Firewall Integration &amp; Cloud DevOps</span>
+                        </div>
+                        <h6 className="text-white fw-bold mb-2">Network Protocol Alignment &amp; Cloud DevOps</h6>
+                        <ul className="text-white-50 small mb-0 ps-3">
+                          <li><strong>RFC 7042 Randomized MAC Guard:</strong> Implemented bitwise algorithmic validation on the 2nd least significant bit of the initial byte to flag private/randomized MACs and enforce physical device addresses.</li>
+                          <li className="mt-2"><strong>pfSense Captive Portal Integration:</strong> Designed a single-click "Copy All" multi-MAC clipboard export module formatted specifically for direct captive portal firewall whitelist ingestion.</li>
+                          <li className="mt-2"><strong>Cloud Edge Infrastructure:</strong> Orchestrated Vercel global edge deployment with reverse proxying and Render production services with managed PostgreSQL.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* The Campus Problem Statement & OMISS Challenges */}
+                <div className="mb-4">
+                  <h5 className="text-warning fw-bold mb-3">
+                    <i className="bi bi-exclamation-triangle-fill me-2"></i>Institutional Problem Statement &amp; OMISS Network Bottlenecks
+                  </h5>
+                  <div className="row g-3">
+                    <div className="col-md-3">
+                      <div className="p-3 rounded bg-dark border border-danger h-100">
+                        <div className="text-danger fw-bold mb-1">
+                          <i className="bi bi-x-octagon-fill me-1"></i>Typographical Errors
+                        </div>
+                        <p className="text-white-50 small mb-0">
+                          Students manually entering 12-digit hexadecimal MAC addresses caused high failure rates and congested the OMISS IT help desk with manual correction requests.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="col-md-3">
+                      <div className="p-3 rounded bg-dark border border-warning h-100">
+                        <div className="text-warning fw-bold mb-1">
+                          <i className="bi bi-shuffle me-1"></i>Randomized MAC Chaos
+                        </div>
+                        <p className="text-white-50 small mb-0">
+                          Modern iOS/Android "Private Wi-Fi Address" features periodically rotate MACs, breaking captive portal authorizations and causing constant Wi-Fi disconnects.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="col-md-3">
+                      <div className="p-3 rounded bg-dark border border-info h-100">
+                        <div className="text-info fw-bold mb-1">
+                          <i className="bi bi-hdd-network-fill me-1"></i>Bandwidth Congestion
+                        </div>
+                        <p className="text-white-50 small mb-0">
+                          Lack of strict semester limits allowed individual students to register multiple devices, severely draining university bandwidth allocations.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="col-md-3">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <div className="text-secondary text-white fw-bold mb-1">
+                          <i className="bi bi-clock-history me-1"></i>Manual Firewall Input
+                        </div>
+                        <p className="text-white-50 small mb-0">
+                          IT network administrators spent hours transcribing approved device addresses one by one into the pfSense captive portal firewall rules.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 5 Specialized Platform Architecture Modules */}
+                <div className="mb-4">
+                  <h5 className="text-warning fw-bold mb-3">
+                    <i className="bi bi-layers-fill me-2"></i>5 Specialized Platform Modules &amp; Engineering Innovations
+                  </h5>
+                  <div className="row g-3">
+                    {/* Module 1: AI Vision */}
+                    <div className="col-lg-4">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <i className="bi bi-eye-fill text-warning fs-5"></i>
+                          <h6 className="text-warning fw-bold mb-0">1. Multimodal Gemini Vision AI</h6>
+                        </div>
+                        <span className="badge bg-warning text-dark mb-2">Google Gemini 2.5 Flash • Multimodal OCR</span>
+                        <p className="text-white-50 small mb-2">
+                          Automated OCR engine eliminating human typographical errors during device registration:
+                        </p>
+                        <ul className="text-light small ps-3 mb-0">
+                          <li><strong>Hardware MAC Extraction:</strong> Scans device Wi-Fi status screenshots (iOS/Android/Windows/macOS) and extracts the 12-digit hex MAC address with 100% accuracy.</li>
+                          <li><strong>Institutional ID Verification:</strong> Validates uploaded student or employee ID cards to confirm active university affiliation.</li>
+                          <li><strong>Input Field Lockdown:</strong> Locks the MAC input field upon extraction to prevent manual typing, spoofing, or tampering by end users.</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Module 2: RFC 7042 Randomized MAC Guard */}
+                    <div className="col-lg-4">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <i className="bi bi-shield-fill-check text-warning fs-5"></i>
+                          <h6 className="text-warning fw-bold mb-0">2. RFC 7042 MAC Guard</h6>
+                        </div>
+                        <span className="badge bg-info text-dark mb-2">IEEE 802 / RFC 7042 • Bitwise Logic</span>
+                        <p className="text-white-50 small mb-2">
+                          Hardware compliance engine detecting virtual and randomized mobile addresses:
+                        </p>
+                        <ul className="text-light small ps-3 mb-0">
+                          <li><strong>Universal/Local Bit Inspection:</strong> Inspects the 2nd least significant bit (U/L bit) of the first octet in the MAC address.</li>
+                          <li><strong>Pattern Detection:</strong> Identifies addresses where the second character is <code>2</code>, <code>6</code>, <code>A</code>, or <code>E</code> (e.g. <code>x2:xx:xx...</code>).</li>
+                          <li><strong>Guidance Workflow:</strong> Rejects randomized MACs and provides step-by-step visual instructions to toggle &quot;Use Device MAC&quot; in phone settings.</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Module 3: Semester & Replacement Governance */}
+                    <div className="col-lg-4">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <i className="bi bi-calendar-check-fill text-warning fs-5"></i>
+                          <h6 className="text-warning fw-bold mb-0">3. Semester &amp; Replacement Limits</h6>
+                        </div>
+                        <span className="badge bg-primary text-white mb-2">Quota Control • Audit Trail</span>
+                        <p className="text-white-50 small mb-2">
+                          Academic cycle enforcement preventing network resource hoarding:
+                        </p>
+                        <ul className="text-light small ps-3 mb-0">
+                          <li><strong>Semester Registration Windows:</strong> System-wide semester activation/closure controls; automatically archives past semester registrations.</li>
+                          <li><strong>Enforced Quotas:</strong> Strict 1-device active quota for students, and up to 2 devices for teaching faculty members.</li>
+                          <li><strong>One-Time Replacement Policy:</strong> Enforces exactly ONE device replacement per student per semester, requiring mandatory reason logging and compliance confirmation. Subsequent attempts are blocked by database integrity rules.</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Module 4: Admin Portal & pfSense Integration */}
+                    <div className="col-lg-6">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <i className="bi bi-speedometer2 text-warning fs-5"></i>
+                          <h6 className="text-warning fw-bold mb-0">4. Admin Console &amp; pfSense Firewall Sync</h6>
+                        </div>
+                        <span className="badge bg-success text-white mb-2">Edge-to-Edge Portal • 1-Click Clipboard Sync</span>
+                        <p className="text-white-50 small mb-2">
+                          High-efficiency administrative workspace designed for OMISS network engineers:
+                        </p>
+                        <ul className="text-light small ps-3 mb-0">
+                          <li><strong>Responsive Edge-to-Edge Tables:</strong> Full-width responsive table layouts with instant multi-column search, department filters, and status badges (<code>PENDING</code>, <code>APPROVED</code>, <code>REJECTED</code>, <code>REPLACED</code>, <code>REVOKED</code>).</li>
+                          <li><strong>Single-Click pfSense Export:</strong> &quot;Copy All&quot; action generates batch MAC listings formatted specifically for pfSense captive portal allowed MAC whitelist input.</li>
+                          <li><strong>Side-by-Side Review Modal:</strong> Simultaneously inspects extracted MAC, verification confidence, screenshot proof, and student ID for instant authorization.</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Module 5: Security & Cloud DevOps */}
+                    <div className="col-lg-6">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <i className="bi bi-cloud-arrow-up-fill text-warning fs-5"></i>
+                          <h6 className="text-warning fw-bold mb-0">5. Enterprise Security &amp; Cloud DevOps</h6>
+                        </div>
+                        <span className="badge bg-danger text-white mb-2">OAuth 2.0 • Scrypt • Vercel • Render</span>
+                        <p className="text-white-50 small mb-2">
+                          Defense-in-depth architecture engineered for institutional resilience:
+                        </p>
+                        <ul className="text-light small ps-3 mb-0">
+                          <li><strong>Institutional Google SSO:</strong> Restricts user authentication exclusively to <code>@ua.edu.ph</code> Google Workspace accounts.</li>
+                          <li><strong>5-Tier RBAC &amp; Scrypt Auth:</strong> Student, Teaching Employee, Non-Teaching Employee, Admin, NetworkAdmin, and SuperAdmin roles with Scrypt hashing for root passwords.</li>
+                          <li><strong>Cloud Infrastructure:</strong> Vercel Global Edge CDN frontend with zero-latency reverse proxying (<code>/api/*</code>), paired with Render Node.js Express 5 backend and managed PostgreSQL.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Technical Stack Matrix */}
+                <div className="p-3 rounded bg-dark border border-secondary mb-3">
+                  <h6 className="text-warning fw-bold mb-2">Complete Technical Specifications Matrix:</h6>
+                  <div className="row g-2 small">
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Frontend Core:</strong> React 19, TypeScript, Vite, Tailwind CSS, Lucide Icons, Axios</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Backend API:</strong> Node.js, Express 5, RESTful Architecture, Scrypt Crypto</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">AI &amp; Computer Vision:</strong> Google Gemini 2.5 Flash / 2.0 Flash Multimodal Vision API</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Database &amp; ORM:</strong> PostgreSQL, Prisma ORM with Transactional Integrity</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Authentication:</strong> Google OAuth 2.0 (@ua.edu.ph), HttpOnly JWT Cookies, Scrypt</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Network Integration:</strong> IEEE 802 / RFC 7042 bitwise validator, pfSense Captive Portal</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Cloud Deployment:</strong> Vercel Global Edge CDN, Render Web Service, Render PostgreSQL</div>
+                    </div>
+                    <div className="col-sm-6">
+                      <div className="text-secondary"><strong className="text-light">Client / Institution:</strong> University of the Assumption (OMISS - Office of the MIS &amp; Services)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* OCLEAR DENTAL CLINIC PRACTICE MANAGEMENT & PATIENT PORTAL ECOSYSTEM */}
+            {activeModal === 'oclear' && (
+              <div>
+                <ProjectGallery id="oclearCarousel" images={oclearImages} />
+
+                {/* Live Interactive Cloud Demo Callout */}
+                <div className="p-3 mb-4 rounded bg-dark border border-warning shadow-sm">
+                  <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                      <div className="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                        <span className="badge bg-warning text-dark fw-bold">
+                          <i className="bi bi-broadcast me-1"></i>LIVE INTERACTIVE CLOUD DEMO
+                        </span>
+                        <span className="badge bg-success text-white fw-bold">● ONLINE / READY</span>
+                        <span className="badge bg-primary text-white fw-bold">Active Beta</span>
+                      </div>
+                      <h5 className="text-warning fw-bold mb-1">O'Clear Dental Clinic — Live Cloud Showcase</h5>
+                      <p className="small text-white-50 mb-2">
+                        Experience the live system showcase featuring online patient appointment scheduling, real-time SMS &amp; email notification triggers, clinical EHR records, supplies inventory control, and integrated billing.
+                      </p>
+                      {/* Verified Practice Owner Callout */}
+                      <div className="p-2 rounded bg-black border border-warning d-inline-flex align-items-center gap-2">
+                        <i className="bi bi-patch-check-fill text-warning fs-5 flex-shrink-0" />
+                        <div>
+                          <div className="d-flex align-items-center gap-2">
+                            <span className="text-light fw-bold" style={{ fontSize: '0.85rem' }}>Dr. Claire Ann T. Cordova</span>
+                            <span className="badge bg-warning text-dark fw-bold" style={{ fontSize: '0.65rem' }}>Owner / Client</span>
+                          </div>
+                          <div className="text-white-50" style={{ fontSize: '0.75rem' }}>
+                            Dentist &bull; Contact: <a href="tel:09179758276" className="text-warning text-decoration-none fw-semibold">0917-975-8276</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex-shrink-0">
+                      <a
+                        href="https://uzndnmatibodoim9edym4azt.187.77.131.56.sslip.io/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-warning fw-bold text-dark d-inline-flex align-items-center gap-2 px-3 py-2 text-nowrap shadow"
+                      >
+                        <i className="bi bi-play-circle-fill"></i>
+                        <span>Launch Live Demo ↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* ARCHITECTURAL HIGHLIGHTS & TECH SPECIFICATIONS */}
+                <div className="mb-4">
+                  <h5 className="text-warning fw-bold mb-3">
+                    <i className="bi bi-cpu-fill me-2"></i>System Architecture &amp; Technology Stack Specifications
+                  </h5>
+                  <div className="p-3 rounded bg-dark border border-secondary">
+                    <div className="row g-2 small">
+                      <div className="col-sm-6">
+                        <div className="text-secondary"><strong className="text-light">Frontend Core:</strong> Modern ES6+ Architecture, Mobile-First Luxury UI/UX, CSS3 Variables, PWA Manifest</div>
+                      </div>
+                      <div className="col-sm-6">
+                        <div className="text-secondary"><strong className="text-light">Backend API:</strong> Node.js Native HTTP REST Server, Scalable Routing, Zero-Dependency Architecture</div>
+                      </div>
+                      <div className="col-sm-6">
+                        <div className="text-secondary"><strong className="text-light">Data Persistence:</strong> Multi-Entity JSON Document Store with Safe Atomic Serialization (Appointments, Patients, Services, Inventory, Billing, Users)</div>
+                      </div>
+                      <div className="col-sm-6">
+                        <div className="text-secondary"><strong className="text-light">Digital Payments:</strong> PayMongo Checkout &amp; QR Ph Integration (National Standard QR, E-Wallets &amp; Credit Cards)</div>
+                      </div>
+                      <div className="col-sm-6">
+                        <div className="text-secondary"><strong className="text-light">SMS Gateway:</strong> Semaphore SMS API for Automated Instant Patient Booking &amp; Reminder Confirmations</div>
+                      </div>
+                      <div className="col-sm-6">
+                        <div className="text-secondary"><strong className="text-light">Email Engine:</strong> Resend Transactional Email API for High-Deliverability Booking Dispatches</div>
+                      </div>
+                      <div className="col-sm-6">
+                        <div className="text-secondary"><strong className="text-light">Deployment:</strong> Docker Containerized Services, Docker Compose, Vercel Serverless Ready</div>
+                      </div>
+                      <div className="col-sm-6">
+                        <div className="text-secondary"><strong className="text-light">Security &amp; RBAC:</strong> Role-Based Access Control, Session Verification, Safe Data Sanitization</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 5 CORE CLINICAL ENGINES */}
+                <div className="mb-4">
+                  <h5 className="text-warning fw-bold mb-3">
+                    <i className="bi bi-diagram-3-fill me-2"></i>5 Core Operational &amp; Clinical Management Engines
+                  </h5>
+                  <div className="row g-3">
+                    {/* Engine 1 */}
+                    <div className="col-md-6">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <h6 className="text-warning fw-bold mb-2">
+                          <i className="bi bi-calendar-check me-2"></i>1. Public Web Portal &amp; Real-Time Booking Engine
+                        </h6>
+                        <p className="text-white-50 small mb-2">
+                          Patient-facing luxury portal designed to elevate clinic credibility and automate intake:
+                        </p>
+                        <div className="text-light small ps-2">
+                          <div>• <strong>Brand Presentation:</strong> Showcases clinical disciplines, doctor credentials (Dr. Claire Ann T. Cordova), operatory facilities, and location logistics.</div>
+                          <div className="mt-1">• <strong>Automated Booking Dispatch:</strong> Real-time patient appointment booking with automated scheduling validation.</div>
+                          <div className="mt-1">• <strong>Dual-Channel Notifications:</strong> Dispatches instant SMS alerts via Semaphore and branded emails via Resend to eliminate appointment no-shows.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Engine 2 */}
+                    <div className="col-md-6">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <h6 className="text-warning fw-bold mb-2">
+                          <i className="bi bi-person-lines-fill me-2"></i>2. Electronic Health Records (EHR) &amp; Patient Monitoring
+                        </h6>
+                        <p className="text-white-50 small mb-2">
+                          Centralized digital health charting and patient treatment monitoring:
+                        </p>
+                        <div className="text-light small ps-2">
+                          <div>• <strong>Comprehensive Patient Records:</strong> Tracks demographics, direct contact channels (Phone, Viber, Email), and accredited HMO providers (e.g., Maxicare).</div>
+                          <div className="mt-1">• <strong>Ongoing Treatment Progression:</strong> Monitors active multi-session dental treatments (such as Orthodontic aligner stages and root canal therapy).</div>
+                          <div className="mt-1">• <strong>Clinical Recall History:</strong> Maintains longitudinal records of past consultations, clinical notes, and scheduled upcoming visits.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Engine 3 */}
+                    <div className="col-md-6">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <h6 className="text-warning fw-bold mb-2">
+                          <i className="bi bi-cash-coin me-2"></i>3. Point of Sale (POS) &amp; Integrated Billing Engine
+                        </h6>
+                        <p className="text-white-50 small mb-2">
+                          High-efficiency front-desk billing and omnichannel revenue collection:
+                        </p>
+                        <div className="text-light small ps-2">
+                          <div>• <strong>Dynamic Dental Invoicing:</strong> Fast service selection across preventive, restorative, orthodontics, oral surgery, and prosthodontics catalogs.</div>
+                          <div className="mt-1">• <strong>PayMongo Digital Payments:</strong> Native integration with PayMongo Checkout supporting QR Ph, GCash, Maya, and credit/debit cards.</div>
+                          <div className="mt-1">• <strong>Multi-Tender Settlement:</strong> Seamless handling of cash, card, and online transactions with instant billing status updates.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Engine 4 */}
+                    <div className="col-md-6">
+                      <div className="p-3 rounded bg-dark border border-secondary h-100">
+                        <h6 className="text-warning fw-bold mb-2">
+                          <i className="bi bi-box-seam me-2"></i>4. Dental Consumables &amp; Supplies Inventory System
+                        </h6>
+                        <p className="text-white-50 small mb-2">
+                          Automated inventory governance tailored for clinical materials and pharmaceuticals:
+                        </p>
+                        <div className="text-light small ps-2">
+                          <div>• <strong>Real-Time Stock Auditing:</strong> Tracks quantities for composites, orthodontic brackets, dental anesthetics, and sterilized supplies.</div>
+                          <div className="mt-1">• <strong>Reorder Threshold Alerts:</strong> Automatic visual warnings for low-stock consumables to guarantee uninterrupted operatory procedures.</div>
+                          <div className="mt-1">• <strong>Supplies Utilization Tracking:</strong> Accurately links material expenditures and usage to clinical operations.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Engine 5 */}
+                    <div className="col-12">
+                      <div className="p-3 rounded bg-dark border border-secondary">
+                        <h6 className="text-warning fw-bold mb-2">
+                          <i className="bi bi-sliders me-2"></i>5. Administrative File Maintenance, RBAC &amp; System Configuration
+                        </h6>
+                        <p className="text-white-50 small mb-2">
+                          Master data governance ensuring clinic operational flexibility and security:
+                        </p>
+                        <div className="row g-2 text-light small ps-2">
+                          <div className="col-md-4">
+                            <strong>• Services &amp; Pricing Master:</strong> Dynamic file maintenance for dental service categories, duration schedules, standard pricing, and fee ranges.
+                          </div>
+                          <div className="col-md-4">
+                            <strong>• User Governance &amp; Staff RBAC:</strong> Secure credentials management and role segregation between attending dentists, hygienists, and front-desk staff.
+                          </div>
+                          <div className="col-md-4">
+                            <strong>• Clinic Config Engine:</strong> Centralized management of clinic operating hours, contact details, SMS/Email provider API keys, and notification templates.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
 
             {activeModal === 'design' && (
               <div>
-                <h5 className="text-warning fw-bold mb-2">Comprehensive Profile in Editing, Design, and Photography</h5>
-                <p className="text-white-50 small mb-3">
-                  5+ years of freelance graphic design leadership, professional photo/video editing, corporate brand identity systems, packaging designs, and multimedia advertising solutions.
-                </p>
+                {/* Category Filters */}
+                <div className="d-flex flex-wrap gap-2 mb-3 align-items-center justify-content-between">
+                  <div className="d-flex flex-wrap gap-1">
+                    {['All', 'Logos', 'Packaging & FMCG', 'Photography', 'Print & Branding'].map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => {
+                          setDesignCategory(cat);
+                          setDesignIndex(0);
+                        }}
+                        className={`btn btn-sm ${
+                          designCategory === cat
+                            ? 'btn-warning text-dark fw-bold'
+                            : 'btn-outline-secondary text-light'
+                        }`}
+                        style={{ fontSize: '0.8rem' }}
+                      >
+                        {cat === 'All' ? `All Works (${designImages.length})` : cat}
+                      </button>
+                    ))}
+                  </div>
+                  <span className="badge bg-secondary text-light font-monospace">
+                    {filteredDesignImages.length > 0
+                      ? `${safeDesignIndex + 1} / ${filteredDesignImages.length}`
+                      : '0 / 0'}
+                  </span>
+                </div>
+
+                {/* Main Showcase Viewer */}
+                {currentDesignItem && (
+                  <div className="position-relative bg-dark rounded border border-warning overflow-hidden mb-3 text-center">
+                    <div
+                      className="d-flex align-items-center justify-content-center p-2"
+                      style={{ minHeight: '400px', maxHeight: '480px', backgroundColor: '#0a0a0a' }}
+                    >
+                      <img
+                        src={currentDesignItem.src}
+                        alt={currentDesignItem.alt}
+                        className="img-fluid rounded"
+                        style={{ maxHeight: '450px', objectFit: 'contain' }}
+                      />
+                    </div>
+
+                    {/* Navigation Buttons */}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDesignIndex((prev) =>
+                          prev === 0 ? filteredDesignImages.length - 1 : prev - 1
+                        )
+                      }
+                      className="btn btn-dark text-warning position-absolute start-0 top-50 translate-middle-y ms-2 border border-secondary shadow"
+                      style={{ opacity: 0.85, zIndex: 10 }}
+                      aria-label="Previous artwork"
+                    >
+                      <i className="bi bi-chevron-left fs-4"></i>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDesignIndex((prev) =>
+                          prev === filteredDesignImages.length - 1 ? 0 : prev + 1
+                        )
+                      }
+                      className="btn btn-dark text-warning position-absolute end-0 top-50 translate-middle-y me-2 border border-secondary shadow"
+                      style={{ opacity: 0.85, zIndex: 10 }}
+                      aria-label="Next artwork"
+                    >
+                      <i className="bi bi-chevron-right fs-4"></i>
+                    </button>
+
+                    {/* Caption Bar */}
+                    <div className="p-2 bg-black border-top border-secondary d-flex flex-wrap justify-content-between align-items-center px-3">
+                      <div className="text-start">
+                        <span className="badge bg-warning text-dark me-2">{currentDesignItem.category}</span>
+                        <strong className="text-light">{currentDesignItem.caption}</strong>
+                      </div>
+                      <span className="text-white-50 small font-monospace">
+                        Artwork {safeDesignIndex + 1} of {filteredDesignImages.length}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Thumbnail Strip */}
+                <div
+                  className="d-flex gap-2 overflow-auto pb-2 mb-3"
+                  style={{ maxHeight: '95px' }}
+                >
+                  {filteredDesignImages.map((img, idx) => (
+                    <img
+                      key={idx}
+                      src={img.src}
+                      alt={img.alt}
+                      onClick={() => setDesignIndex(idx)}
+                      className={`rounded cursor-pointer border ${
+                        safeDesignIndex === idx ? 'border-warning border-2 shadow' : 'border-secondary opacity-75'
+                      }`}
+                      style={{
+                        width: '74px',
+                        height: '62px',
+                        objectFit: 'cover',
+                        cursor: 'pointer',
+                        backgroundColor: '#111',
+                        flexShrink: 0
+                      }}
+                    />
+                  ))}
+                </div>
+
+                {/* Creative Bio & Suite */}
                 <div className="p-3 rounded bg-dark border border-secondary">
-                  <h6 className="text-warning fw-bold">Creative Suite:</h6>
-                  <p className="text-light small mb-0">
-                    Adobe Photoshop, Illustrator, Lightroom, Premiere Pro, CorelDRAW, and Figma.
+                  <div className="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                    <h6 className="text-warning fw-bold mb-0">Professional Summary &amp; Creative Tooling:</h6>
+                    <span className="badge bg-outline-warning text-warning border border-warning">5+ Years Experience</span>
+                  </div>
+                  <p className="text-white-50 small mb-2">
+                    Extensive leadership in freelance graphic design, professional brand identity systems, high-speed sports &amp; portrait photography, FMCG commercial packaging, and multimedia advertising solutions.
                   </p>
+                  <div className="d-flex flex-wrap gap-2 pt-1">
+                    {['Adobe Photoshop', 'Adobe Illustrator', 'Adobe Lightroom', 'Adobe Premiere Pro', 'CorelDRAW', 'Figma'].map((tool) => (
+                      <span key={tool} className="badge bg-black text-warning border border-secondary px-2 py-1">
+                        <i className="bi bi-check2-circle me-1"></i>{tool}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
@@ -827,6 +1858,37 @@ export function ProjectDetails({ activeModal, onClose }) {
                 <i className="bi bi-box-arrow-up-right"></i>
                 <span>Visit Production Portal ↗</span>
               </a>
+            ) : activeModal === 'uamesh' ? (
+              <a
+                href="https://uamesh.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-warning fw-bold text-dark d-inline-flex align-items-center gap-1.5"
+              >
+                <i className="bi bi-shield-lock-fill"></i>
+                <span>Launch Live Portal ↗</span>
+              </a>
+            ) : activeModal === 'syncin' ? (
+              <div className="d-flex flex-wrap gap-2">
+                <a
+                  href="https://syncin.ua-cit.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-warning fw-bold text-dark d-inline-flex align-items-center gap-1.5"
+                >
+                  <i className="bi bi-box-arrow-up-right"></i>
+                  <span>Launch Live Web App ↗</span>
+                </a>
+                <a
+                  href="https://drive.google.com/drive/u/0/folders/1lhS19P6QrQW9lFaqE8Ct1OL_rPzquQJ4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline-warning fw-bold d-inline-flex align-items-center gap-1.5"
+                >
+                  <i className="bi bi-download"></i>
+                  <span>Download .EXE &amp; .APK (Drive) ↗</span>
+                </a>
+              </div>
             ) : <div />}
             <button type="button" className="btn btn-secondary" onClick={onClose}>
               Close

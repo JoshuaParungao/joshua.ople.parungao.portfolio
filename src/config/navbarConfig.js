@@ -6,4 +6,6 @@ export const navbarLinks = [
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'certificates', label: 'Certificates', href: '#certificates' },
   { id: 'contact', label: 'Contact', href: '#contact' },
+  { id: 'resume', label: 'Resume ↗', href: '/resume.html', external: true },
+  { id: 'cv', label: 'CV ↗', href: '/cv.html', external: true }
 ];

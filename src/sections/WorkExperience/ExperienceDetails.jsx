@@ -2,11 +2,9 @@ import React from 'react';
 
 export function ExperienceDetails() {
   return (
-    <div className="experience-details">
-      <p className="lead" style={{ color: '#222', fontSize: '1.05rem', lineHeight: '1.7' }}>
-        I have worked as a freelance graphic artist and team leader in the graphic industry for 5 years,
-        managing projects and delivering creative design solutions using tools like Adobe Photoshop,
-        Illustrator, and CorelDraw.
+    <div className="experience-details mb-3">
+      <p style={{ color: '#1a1a1a', fontSize: '1.08rem', lineHeight: '1.75', fontWeight: '500' }}>
+        Experienced IT technician, systems apprentice, and freelance creative professional with a proven track record across systems engineering, computer and laptop repair, CCTV and printer maintenance, LAN/network infrastructure, commercial graphic design, and media production.
       </p>
     </div>
   );

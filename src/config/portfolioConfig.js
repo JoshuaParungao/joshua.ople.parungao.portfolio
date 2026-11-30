@@ -1,20 +1,28 @@
 export const portfolioConfig = {
   author: {
     name: 'Joshua Parungao',
-    title: 'Full-Stack Software Developer & Enterprise Systems Architect',
-    bio: 'Specializing in mission-critical Cloud ERPs, multi-branch POS architecture, strict serialized inventory tracking, and relational database integrity.',
-    extendedBio: 'I am a hardworking and persistent Full-Stack Software Developer and IT student specializing in modern web development, database architecture, and enterprise cloud systems. With a strong foundation in both software engineering (React, Node.js, PostgreSQL, Prisma) and 5+ years of freelance creative leadership, I design and build robust, high-performance applications that solve complex real-world business challenges.',
+    title: 'Full-Stack Software Developer, Systems Architect & IT Support Specialist',
+    bio: 'Specializing in mission-critical Cloud ERPs, POS architecture, and database engineering, paired with hands-on expertise in IT support, PC & laptop hardware repair, LAN network infrastructure, CCTV systems, and peripheral maintenance.',
+    extendedBio: 'I am a hardworking and persistent Full-Stack Software Developer, IT Support Specialist, and graduating BSIT student at the University of the Assumption. I specialize in modern web development, relational database architecture, and enterprise cloud systems (React, Node.js, PostgreSQL, Prisma), complemented by extensive hands-on expertise as an IT technician in computer & laptop hardware diagnostics, local area network (LAN) administration, CCTV surveillance deployment, printer maintenance, and 5+ years of creative multimedia leadership.',
     location: 'Pampanga, Philippines',
+    phones: ['0961-038-8378', '0905-221-7707', '0963-309-8692'],
+    email: 'davensitsolutions@gmail.com',
     education: {
       institution: 'University of the Assumption',
       degree: 'Bachelor of Science in Information Technology (BSIT)',
-      status: 'Incoming 3rd year IT student',
-      description: 'Developing high-level proficiencies in enterprise software development, distributed computer networking, relational database engineering (PostgreSQL/MySQL), and IT systems operations.'
+      status: 'Graduating Student',
+      honors: [
+        "President's Lister (PL) — 1st Year 1st Sem (SNC)",
+        "President's Lister (PL) — 2nd Year 1st Sem (UA)",
+        "President's Lister (PL) — 2nd Year 2nd Sem (UA)",
+        "Dean's Lister (DL) — 3rd Year 1st Sem (UA)"
+      ],
+      description: 'Graduating student at the University of the Assumption with consistent academic honors (3x President\'s Lister, 1x Dean\'s Lister), developing high-level proficiencies in enterprise software engineering, distributed computer networking, relational database engineering, and IT systems operations.'
     },
     experience: {
-      title: 'Freelance Graphic Artist & Creative Team Leader',
-      duration: '5+ Years Industry Experience',
-      description: 'Managed commercial brand designs, advertising campaigns, and multimedia deliverables utilizing Adobe Photoshop, Illustrator, CorelDRAW, Premiere Pro, and Lightroom.'
+      title: 'Student Apprentice, Systems Developer & IT Hardware Specialist',
+      duration: 'Active 2024 – Present (5+ Years Creative & Tech)',
+      description: 'Active apprentice at the University of the Assumption OMISS handling network infrastructure, computer diagnostics, and UA Mesh web app deployment, alongside freelance systems development, computer/laptop repairs, CCTV & printer maintenance, and creative multimedia leadership.'
     }
   },
   flagships: {
@@ -35,11 +43,33 @@ export const portfolioConfig = {
       subtitle: 'On-Premise Production • 3-App Desktop LAN Suite',
       stack: ['Electron', 'React 18', 'Vite', 'Express', 'SQLite WAL', 'NSIS Installers'],
       description: 'Mission-critical, offline-first desktop POS and pharmacy management suite engineered for high-volume retail drugstores and medical supply enterprises. Architected as a 3-tier distributed LAN ecosystem (MEDC.S Server Controller, MEDC.CSM Cashier, and MEDC.SASM Store Admin) communicating across on-premise workstations with zero internet lag. Features dynamic PCS/BOX unit matrix, Batch FIFO expiry tracking, 1-click expired disposal, and high-concurrency SQLite WAL engine.'
+    },
+    syncin: {
+      title: 'Sync In — Cross-Platform Smart Attendance & Cryptographic Session Ecosystem',
+      subtitle: 'Active Institutional Production • University of the Assumption',
+      stack: ['React Native', 'Expo', 'Electron', 'React 19', 'Vite', 'TypeScript', 'Django REST Framework', 'Python', 'DSA SHA-256 Signatures', 'Dynamic Interval QR', 'SafeStorage'],
+      description: 'Active production attendance management ecosystem deployed at the University of the Assumption (UA), actively utilized for institutional events and official sessions by the Department of Information Technology (IT Department). Features a mathematically tamper-proof architecture backed by DSA (Digital Signature Algorithm with SHA-256) cryptographic payload signing and rolling, server-enforced Dynamic Interval QR rotation (preventing replay attacks, screenshot forwarding, and attendance proxying). Spearheaded the React Native mobile scanner app and Electron desktop LAN kiosk client.'
+    },
+    uamesh: {
+      title: 'UA Mesh — Campus Network Device Authorization Portal & AI MAC Validator',
+      subtitle: 'Active Institutional Production • University of the Assumption (OMISS)',
+      stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Express 5', 'Prisma ORM', 'PostgreSQL', 'Google Gemini 2.5 Flash', 'Google OAuth 2.0', 'Vercel', 'Render', 'pfSense Captive Portal'],
+      description: 'Mission-critical campus network device authorization and captive portal access management ecosystem engineered for the University of the Assumption (OMISS - Office of the Management Information Systems and Services). Eliminates human typographical errors and unauthorized network abuse through multimodal Google Gemini Vision AI that automatically extracts and validates physical hardware Wi-Fi MAC addresses and student/employee IDs from screenshots. Features RFC 7042 bitwise randomized MAC detection, strict academic semester registration lifecycles, an enforceable one-time student device replacement limit policy with mandatory reason logging, multi-device faculty quotas, and a high-efficiency administrative portal with instant single-click clipboard exports formatted for pfSense captive portal allowed MAC list synchronization.'
+    },
+    oclear: {
+      title: "O'Clear Dental Clinic — Enterprise Practice Management, POS, Inventory & Patient Portal Ecosystem",
+      subtitle: 'In Active Development • Integrated Dental Practice ERP',
+      stack: ['Node.js', 'REST API', 'JavaScript (ES6+)', 'HTML5 / CSS3', 'PayMongo Payments', 'Semaphore SMS Gateway', 'Resend Email API', 'Docker', 'PWA'],
+      description: "Comprehensive, full-stack dental practice management platform and patient-facing web ecosystem engineered for O'Clear Dental Clinic. Bridges client engagement and back-office clinic administration by uniting an online appointment scheduling portal with automated SMS/Email reminders, Electronic Health Records (EHR) with patient treatment monitoring, Point of Sale (POS) cashiering with integrated digital payments, dental supply inventory tracking, and full administrative file maintenance."
     }
   },
   tools: [
     { name: 'React.js', icon: 'https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg' },
+    { name: 'React Native', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+    { name: 'Electron', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/electron/electron-original.svg' },
     { name: 'Node.js', icon: 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg' },
+    { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
+    { name: 'Django', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg' },
     { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg' },
     { name: 'Vite', icon: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Vitejs-logo.svg' },
     { name: 'Tailwind CSS', icon: 'https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg' },
@@ -47,6 +77,7 @@ export const portfolioConfig = {
     { name: 'Prisma ORM', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg' },
     { name: 'MySQL', icon: '/src/assets/images/logos/MYSQL.png' },
     { name: 'JavaScript', icon: '/src/assets/images/logos/JS.png' },
+    { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
     { name: 'HTML5', icon: 'https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg' },
     { name: 'CSS3', icon: 'https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg' },
     { name: 'Bootstrap', icon: 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Bootstrap_logo.svg' },
