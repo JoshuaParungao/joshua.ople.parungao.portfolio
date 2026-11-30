@@ -25,7 +25,7 @@ export function HomeProfile() {
         {author.bio}
       </p>
 
-      {/* Verified Credly Digital Badges & ATS Resume */}
+      {/* Verified Credly Digital Badges & Resume */}
       <div className="mb-3 d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-2">
         <a
           href={credlyUrl}
@@ -89,15 +89,15 @@ export function HomeProfile() {
             transition: 'transform 0.2s ease, box-shadow 0.2s ease',
             height: '58px'
           }}
-          title="Open Joshua Parungao's Updated ATS-Compliant Resume"
+          title="Open Joshua Parungao's Updated Professional Resume"
         >
           <i className="bi bi-file-earmark-person-fill fs-5 text-warning" />
           <div className="text-start">
             <div className="text-warning fw-bold" style={{ fontSize: '0.8rem', lineHeight: '1.2' }}>
-              ATS Resume ↗
+              Resume ↗
             </div>
             <div className="text-white-50" style={{ fontSize: '0.7rem' }}>
-              1-Page / ATS
+              1-Page Summary
             </div>
           </div>
         </a>

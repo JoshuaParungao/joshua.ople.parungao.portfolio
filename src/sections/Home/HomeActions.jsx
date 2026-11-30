@@ -59,7 +59,7 @@ export function HomeActions() {
           <div className="col-sm-6"><span className="text-warning fw-bold">experience</span> - Tech, IT Support &amp; Creative Leadership</div>
           <div className="col-sm-6"><span className="text-warning fw-bold">education</span> - University of the Assumption (BSIT)</div>
           <div className="col-sm-6"><span className="text-warning fw-bold">contact</span> - Direct email, Facebook, Instagram</div>
-          <div className="col-sm-6"><span className="text-warning fw-bold">resume</span> - Open ATS Resume</div>
+          <div className="col-sm-6"><span className="text-warning fw-bold">resume</span> - Open Professional Resume</div>
           <div className="col-sm-6"><span className="text-warning fw-bold">cv</span> - Open Full Curriculum Vitae</div>
           <div className="col-sm-6"><span className="text-warning fw-bold">ls</span> - List virtual system directories</div>
           <div className="col-sm-6"><span className="text-warning fw-bold">status</span> - Re-run enterprise production telemetry</div>
@@ -382,8 +382,8 @@ export function HomeActions() {
 
     resume: () => (
       <div className="ps-2 py-1">
-        <div className="text-warning fw-bold">Applicant Tracking System (ATS) Resume:</div>
-        <div className="text-light small mb-2">Verified ATS-optimized professional document detailing software architecture, IT technician track records &amp; industry credentials.</div>
+        <div className="text-warning fw-bold">Professional Resume:</div>
+        <div className="text-light small mb-2">Verified professional document detailing software architecture, IT technician track records &amp; industry credentials.</div>
         <div className="d-flex flex-wrap gap-2">
           <a
             href="/resume.html"
@@ -391,7 +391,7 @@ export function HomeActions() {
             rel="noopener noreferrer"
             className="btn btn-sm btn-warning text-dark py-0 px-2 fw-bold"
           >
-            Open ATS Resume (Print/PDF) ↗
+            Open Resume (Print/PDF) ↗
           </a>
           <a
             href="/cv.html"
@@ -424,7 +424,7 @@ export function HomeActions() {
             rel="noopener noreferrer"
             className="btn btn-sm btn-outline-warning py-0 px-2 fw-bold"
           >
-            View ATS Resume ↗
+            View Resume ↗
           </a>
         </div>
       </div>

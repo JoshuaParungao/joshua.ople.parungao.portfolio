@@ -16,10 +16,10 @@ export function AboutProfile() {
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-warning btn-sm fw-bold px-3 py-2 rounded shadow-sm d-inline-flex align-items-center gap-2 text-dark"
-          title="Open Joshua Parungao's Updated ATS-Compliant Resume"
+          title="Open Joshua Parungao's Updated Professional Resume"
         >
           <i className="bi bi-file-earmark-person-fill text-dark" />
-          <span>View ATS Resume ↗</span>
+          <span>View Resume ↗</span>
         </a>
         <a
           href="/cv.html"

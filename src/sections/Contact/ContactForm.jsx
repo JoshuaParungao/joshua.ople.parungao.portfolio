@@ -111,10 +111,10 @@ export function ContactForm() {
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-warning btn-sm fw-bold rounded-pill px-3 shadow-sm d-inline-flex align-items-center gap-2 text-dark"
-          title="Open Joshua Parungao's Updated ATS-Compliant Resume"
+          title="Open Joshua Parungao's Updated Professional Resume"
         >
           <i className="bi bi-file-earmark-person-fill text-dark" />
-          <span>View ATS Resume ↗</span>
+          <span>View Resume ↗</span>
         </a>
         <a
           href="/cv.html"
