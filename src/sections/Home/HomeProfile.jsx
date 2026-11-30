@@ -25,8 +25,8 @@ export function HomeProfile() {
         {author.bio}
       </p>
 
-      {/* Verified Credly Digital Badges & Resume */}
-      <div className="mb-3 d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-2">
+      {/* Verified Credly Digital Badges */}
+      <div className="mb-3 d-flex justify-content-center justify-content-lg-start">
         <a
           href={credlyUrl}
           target="_blank"
@@ -72,58 +72,6 @@ export function HomeProfile() {
             </div>
             <div className="text-secondary" style={{ fontSize: '0.7rem' }}>
               4 Digital Badges
-            </div>
-          </div>
-        </a>
-
-        <a
-          href="/resume.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-outline-warning btn-sm fw-bold d-inline-flex align-items-center gap-2 py-2 px-3 rounded shadow-sm text-decoration-none"
-          style={{
-            background: 'linear-gradient(145deg, #141414, #080808)',
-            border: '1px solid #f4c900',
-            color: '#f4c900',
-            boxShadow: '0 0 15px rgba(244, 201, 0, 0.25)',
-            transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-            height: '58px'
-          }}
-          title="Open Joshua Parungao's Updated Professional Resume"
-        >
-          <i className="bi bi-file-earmark-person-fill fs-5 text-warning" />
-          <div className="text-start">
-            <div className="text-warning fw-bold" style={{ fontSize: '0.8rem', lineHeight: '1.2' }}>
-              Resume ↗
-            </div>
-            <div className="text-white-50" style={{ fontSize: '0.7rem' }}>
-              1-Page Summary
-            </div>
-          </div>
-        </a>
-
-        <a
-          href="/cv.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-outline-warning btn-sm fw-bold d-inline-flex align-items-center gap-2 py-2 px-3 rounded shadow-sm text-decoration-none"
-          style={{
-            background: 'linear-gradient(145deg, #141414, #080808)',
-            border: '1px solid rgba(244, 201, 0, 0.6)',
-            color: '#f4c900',
-            boxShadow: '0 0 15px rgba(244, 201, 0, 0.2)',
-            transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-            height: '58px'
-          }}
-          title="Open Joshua Parungao's Comprehensive Curriculum Vitae (CV)"
-        >
-          <i className="bi bi-file-earmark-text-fill fs-5 text-warning" />
-          <div className="text-start">
-            <div className="text-warning fw-bold" style={{ fontSize: '0.8rem', lineHeight: '1.2' }}>
-              Full CV ↗
-            </div>
-            <div className="text-white-50" style={{ fontSize: '0.7rem' }}>
-              Academic &amp; Tech
             </div>
           </div>
         </a>
