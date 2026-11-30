@@ -392,21 +392,82 @@ export function ProjectDetails({ activeModal, onClose }) {
               </div>
             )}
 
-            {/* ARUNAFELTZ CLIENT SPECIFICATION */}
+                        {/* ARUNAFELTZ CLIENT SPECIFICATION */}
             {activeModal === 'arunafeltz' && (
               <div>
                 <ProjectGallery id="arunafeltzCarousel" images={arunafeltzImages} />
-                <div className="row g-3 mb-4">
-                  <div className="col-md-8">
-                    <h5 className="text-warning fw-bold">Project Summary</h5>
-                    <p className="text-white-50 small mb-2">
-                      <strong>Arunafeltz Computer Parts &amp; Accessories</strong> is an active, multi-branch commercial enterprise operating retail stores and repair centers across the City of San Fernando and Mabalacat City, Pampanga.
-                    </p>
-                    <p className="text-white-50 small mb-0">
-                      The custom ERP manages the entire hardware computer lifecycle: serialized barcode tracking from purchase order ingestion down to counter sale, automated warranty slip dispatch, technician diagnostic repair orders, and multi-branch inventory transfers.
-                    </p>
 
-                    {/* Verified Client & Business Ownership Callout */}
+          {/* Physical Production Storefront Banner */}
+          <div className="mb-4 text-center">
+            <div className="position-relative overflow-hidden rounded-3 border border-warning shadow d-inline-block w-100"
+              style={{ maxWidth: '720px', backgroundColor: '#000' }}>
+              <img src="/src/assets/images/projects/arunafeltz/banner.jpg" className="img-fluid w-100"
+                style={{ objectFit: 'contain', maxHeight: '360px' }}
+                alt="Arunafeltz Computer Parts & Accessories — San Fernando & Dau Branches" />
+              <div className="p-2 text-center bg-dark border-top border-secondary">
+                <span className="text-warning small fw-bold">Commercial Production Deployment: San Fernando & Dau
+                  (Mabalacat), Pampanga Branches</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Commercial Client Turnover & Data Privacy Notice */}
+          <div className="p-3 mb-4 rounded bg-dark border border-warning shadow-sm">
+            <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+              <div>
+                <div className="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                  <span className="badge bg-danger text-white fw-bold"><i
+                      className="bi bi-file-earmark-lock-fill me-1"></i>COMMERCIAL TURNOVER & NDA</span>
+                  <span className="badge bg-dark border border-secondary text-secondary">Physical Stores: San Fernando &
+                    Dau, Pampanga</span>
+                  <span className="badge bg-warning text-dark fw-bold"><i className="bi bi-shield-lock-fill me-1"></i>LOCKED
+                    LOGIN PORTAL</span>
+                </div>
+                <h6 className="text-warning fw-bold mb-1">Active Client Production System & Security-Locked Login Portal
+                </h6>
+                <p className="small text-white-50 mb-0">
+                  This enterprise ERP platform is in active commercial operation across physical retail computer
+                  branches under a formal client turnover and confidentiality agreement. The live system entrance is
+                  <strong>strictly locked and secured</strong> with multi-branch authentication to protect store
+                  financials, real-time inventory assets, and customer privacy. Visitors may access the live portal
+                  gateway to verify active production deployment, while complete functional walkthroughs, database
+                  schemas, and administrative capabilities are demonstrated during technical interviews.
+                </p>
+              </div>
+              <div className="d-flex flex-column gap-1 flex-shrink-0 align-items-md-end">
+                <a href="https://arunafeltzcomputerpos.cloud/" target="_blank" rel="noopener noreferrer"
+                  className="btn btn-outline-warning fw-bold text-nowrap d-inline-flex align-items-center gap-1 shadow-sm px-3 py-2">
+                  <i className="bi bi-box-arrow-up-right"></i><span>Production Portal</span>
+                </a>
+                <span className="text-secondary" style={{ fontSize: '0.72rem' }}><i className="bi bi-shield-lock me-1"></i>Secured
+                  Login Gateway</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Project Summary & Full Technical Specifications */}
+          <div className="row g-3 mb-4">
+            <div className="col-lg-6">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <h5 className="text-warning fw-bold mb-2">Overall System Architecture & Scope</h5>
+                <p className="text-white-50 small mb-2">
+                  <strong>Arunafeltz</strong> is a custom, commercial-grade cloud Enterprise Resource Planning (ERP) and
+                  Point of Sale (POS) system unifying all retail, service, and supply chain operations for computer
+                  hardware enterprises across physical branches (San Fernando & Dau, Pampanga).
+                </p>
+                <p className="text-white-50 small mb-2">
+                  The platform integrates 12 mission-critical operational domains into one cohesive system: fast POS
+                  counter cashiering, unit-level serialized barcode tracking, inter-branch logistics, supplier POs &
+                  receiving, custom PC building, technical repair job orders, AR credit/installment financing, warranty
+                  claims, shift cash box auditing, sales commissions, and executive P&L intelligence.
+                </p>
+                <p className="text-white-50 small mb-0">
+                  <strong>Privacy & Access Security:</strong> Features a secured, locked login gateway enforcing 5-tier
+                  Role-Based Access Control (RBAC) and database-level branch isolation to guarantee 100% data security,
+                  commercial privacy, and operational integrity.
+                </p>
+
+                    {/* Verified Client & Enterprise Ownership Callout */}
                     <div className="mt-3 p-3 rounded bg-black border border-warning d-flex align-items-center gap-3">
                       <i className="bi bi-patch-check-fill text-warning fs-3 flex-shrink-0" />
                       <div>
@@ -417,20 +478,457 @@ export function ProjectDetails({ activeModal, onClose }) {
                         </div>
                       </div>
                     </div>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <h6 className="text-warning fw-bold mb-2">Full Technical Specifications</h6>
+                <div className="row g-2 small">
+                  <div className="col-sm-6">
+                    <div className="text-secondary"><strong className="text-light">Frontend:</strong> React 18 SPA, Vite,
+                      Tailwind CSS v4, Lucide Icons</div>
                   </div>
-                  <div className="col-md-4">
-                    <div className="p-3 rounded bg-dark border border-secondary">
-                      <h6 className="text-warning fw-bold mb-2">Tech Stack</h6>
-                      <ul className="list-unstyled small mb-0 text-secondary">
-                        <li><strong className="text-light">Frontend:</strong> React 18, Vite, Tailwind CSS</li>
-                        <li><strong className="text-light">Backend:</strong> Node.js, Express.js, REST API</li>
-                        <li><strong className="text-light">Database:</strong> PostgreSQL, Prisma ORM</li>
-                        <li><strong className="text-light">Integrations:</strong> Serial Barcode Tracking, ESC/POS</li>
-                        <li><strong className="text-light">Production:</strong> arunafeltzcomputerpos.cloud</li>
-                      </ul>
-                    </div>
+                  <div className="col-sm-6">
+                    <div className="text-secondary"><strong className="text-light">Backend:</strong> Node.js, Express.js
+                      (Modular Services), REST API</div>
+                  </div>
+                  <div className="col-sm-6">
+                    <div className="text-secondary"><strong className="text-light">Database:</strong> PostgreSQL, Prisma ORM,
+                      Interactive Transactions</div>
+                  </div>
+                  <div className="col-sm-6">
+                    <div className="text-secondary"><strong className="text-light">Security:</strong> 5-Tier RBAC, Multi-Branch
+                      Isolation, JWT & Bcrypt</div>
+                  </div>
+                  <div className="col-sm-6">
+                    <div className="text-secondary"><strong className="text-light">OmniSearch:</strong> Command Palette (Ctrl+K)
+                      System-Wide Fuzzy Search</div>
+                  </div>
+                  <div className="col-sm-6">
+                    <div className="text-secondary"><strong className="text-light">Formulas:</strong> Settings-Driven AR Installment, Markup % & Commissions</div>
+                  </div>
+                  <div className="col-sm-6">
+                    <div className="text-secondary"><strong className="text-light">Master Data:</strong> Full File Maintenance (Items, Brands, Suppliers, Customers)</div>
+                  </div>
+                  <div className="col-sm-6">
+                    <div className="text-secondary"><strong className="text-light">Backups:</strong> Automated & On-Demand Database Backups & Snapshots</div>
+                  </div>
+                  <div className="col-sm-6">
+                    <div className="text-secondary"><strong className="text-light">Printing:</strong> Direct ESC/POS Thermal
+                      80mm/58mm, Barcode Scanner</div>
+                  </div>
+                  <div className="col-sm-6">
+                    <div className="text-secondary"><strong className="text-light">Exports:</strong> Client-side Excel (.xlsx
+                      via ExcelJS), Vector PDF</div>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Comprehensive Financial, Cash & Transactional Ledgers */}
+          <div className="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+            <div>
+              <h5 className="text-warning fw-bold mb-0">Financial, Cash & Transactional Ledgers</h5>
+              <span className="text-white-50 small">Automated Double-Entry Principles, Drawer Balancing & Real-Time
+                Accounting</span>
+            </div>
+            <span className="badge bg-danger text-white fw-bold"><i className="bi bi-journal-check me-1"></i>ACID-COMPLIANT
+              LEDGERS</span>
+          </div>
+
+          <div className="row g-3 mb-4">
+            {/* Ledger 1 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-warning h-100">
+                <div className="d-flex align-items-center justify-content-between mb-2">
+                  <h6 className="text-warning fw-bold mb-0">1. Split-Payment Sales Ledger</h6>
+                  <span className="badge bg-black border border-secondary text-secondary small">POS & Sales</span>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  Tracks multi-tender payments per receipt (Cash, GCash, Bank Transfer, PDC/Cheque, AR Credit). Records
+                  exact transaction timestamps, assigned cashier, sales agent attribution, and discount structures.
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">Audited Voids:</strong> Non-destructive cancellations with reverse
+                    stock & cash journaling</li>
+                  <li>• <strong className="text-light">Multi-Tier Pricing:</strong> Automated tier selection (Tier 1 Cash
+                    Discount to Tier 5 Wholesale)</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Ledger 2 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-warning h-100">
+                <div className="d-flex align-items-center justify-content-between mb-2">
+                  <h6 className="text-warning fw-bold mb-0">2. Accounts Receivable (AR) & Credit Ledger</h6>
+                  <span className="badge bg-black border border-secondary text-secondary small">Installment Formulas</span>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  Customer-level credit lines and installment schedules (Month 3 to 12) powered by <strong>settings-driven computation formulas</strong> for interest rates, financing fees, and amortization.
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">Formula Calculations:</strong> Automated monthly amortization schedules, downpayments, and float absorption fees</li>
+                  <li>• <strong className="text-light">SOA Engine:</strong> Live Statement of Account (SOA) generation, collection posting, and float reconciliation</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Ledger 3 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-warning h-100">
+                <div className="d-flex align-items-center justify-content-between mb-2">
+                  <h6 className="text-warning fw-bold mb-0">3. Cash Box & Drawer Shift Ledger</h6>
+                  <span className="badge bg-black border border-secondary text-secondary small">Cash Balancing</span>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  Live cash drawer monitoring from morning opening float to day-end cash reconciliation. Direct cash
+                  linkage logs all cash-in (sales, collections) and cash-out (expenses, petty cash).
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">Variance Ledger:</strong> Over/Short discrepancy logging with reason
+                    and supervisor sign-off</li>
+                  <li>• <strong className="text-light">Shift Handovers:</strong> Drawer snapshots and auditable mid-day cash
+                    adjustments</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Ledger 4 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-warning h-100">
+                <div className="d-flex align-items-center justify-content-between mb-2">
+                  <h6 className="text-warning fw-bold mb-0">4. Serialized Stock Movement Ledger</h6>
+                  <span className="badge bg-black border border-secondary text-secondary small">WMS Inventory</span>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  Every unit-level serial number is tracked chronologically from PO receiving, transfer dispatch, sales
+                  deduction, repair pull-out, to customer warranty replacement.
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">Zero Leakage:</strong> Prevents duplicate serial ingestion and
+                    phantom inventory</li>
+                  <li>• <strong className="text-light">Stock Adjustments:</strong> Physical count reconciliation with
+                    audited write-offs</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Ledger 5 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-warning h-100">
+                <div className="d-flex align-items-center justify-content-between mb-2">
+                  <h6 className="text-warning fw-bold mb-0">5. Employee Commissions & Incentive Ledger</h6>
+                  <span className="badge bg-black border border-secondary text-secondary small">Staff Payroll / Cuts</span>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  Dynamic automated commission engine calculating cuts per sales agent, repair technician labor fee, and
+                  custom PC builder assembly fee based on branch settings.
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">Claim Approvals:</strong> Strict claim submission, admin review, and
+                    payout disbursement</li>
+                  <li>• <strong className="text-light">Auto-Reversals:</strong> Automatic commission clawbacks when sales
+                    are voided</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Ledger 6 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-warning h-100">
+                <div className="d-flex align-items-center justify-content-between mb-2">
+                  <h6 className="text-warning fw-bold mb-0">6. Immutable System Audit Ledger</h6>
+                  <span className="badge bg-black border border-secondary text-secondary small">Enterprise Governance</span>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  Complete, tamper-evident audit trail logging every write mutation: user ID, role, branch, IP address,
+                  timestamp, table, and full JSON before/after state snapshots.
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">Security Compliance:</strong> Tracks price changes, stock overrides,
+                    voids, and logins</li>
+                  <li>• <strong className="text-light">Forensic Accountability:</strong> Transparent trace for multi-branch
+                    store operations</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Full Core Engineering Modules */}
+          <div className="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+            <h5 className="text-warning fw-bold mb-0">Full System Modules & Operational Capabilities</h5>
+            <span className="badge bg-dark border border-warning text-warning small">15 Integrated Business & Infrastructure Domains</span>
+          </div>
+
+          <div className="row g-3 mb-4">
+            {/* Module 1 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">01</span>
+                  <h6 className="text-warning fw-bold mb-0">POS Cashiering & OmniSearch (Ctrl+K)</h6>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  High-speed cashier terminal featuring the system-wide <strong>OmniSearch Command Palette
+                    (Ctrl+K)</strong> for instant fuzzy lookup across products, barcodes, serial numbers, and customers.
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">Dynamic Markup %:</strong> Per-item custom markup percentage input
+                    with live margin recalculation</li>
+                  <li>• <strong className="text-light">Editable Formulas:</strong> Settings-driven dynamic computation
+                    formulas for pricing, tier discounts, and fee structures</li>
+                  <li>• <strong className="text-light">Split Payments:</strong> Cash, GCash, bank transfer, cheque, and AR
+                    credit in a single transaction</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Module 2 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">02</span>
+                  <h6 className="text-warning fw-bold mb-0">Serialized Inventory & WMS</h6>
+                </div>
+                <p className="small text-white-50 mb-0">
+                  100% auditable unit-level serial number lifecycle (Available, Sold, Transferred, Defective, Replaced)
+                  preventing inventory leakage, serial collisions, and phantom stock across all branches.
+                </p>
+              </div>
+            </div>
+
+            {/* Module 3 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">03</span>
+                  <h6 className="text-warning fw-bold mb-0">Inter-Branch Stock Transfers</h6>
+                </div>
+                <p className="small text-white-50 mb-0">
+                  Traceable multi-step logistics state machine: Transfer Request &rarr; Approval &rarr;
+                  Dispatch/In-Transit &rarr; Receive with physical serial verification, eliminating cross-branch loss.
+                </p>
+              </div>
+            </div>
+
+            {/* Module 4 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">04</span>
+                  <h6 className="text-warning fw-bold mb-0">Procurement & Receivings (SCM)</h6>
+                </div>
+                <p className="small text-white-50 mb-0">
+                  Supplier catalog management, Purchase Orders (PO lifecycle), batch receivings with instant barcode
+                  serial allocation, cost basis tracking, and Supplier Returns (RTV) with credit memos.
+                </p>
+              </div>
+            </div>
+
+            {/* Module 5 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">05</span>
+                  <h6 className="text-warning fw-bold mb-0">Service & Repair Job Orders</h6>
+                </div>
+                <p className="small text-white-50 mb-0">
+                  Full technical repair ticketing: device intake, diagnostics, technician assignment, replacement parts
+                  deduction with markup, repair notes, customer claiming, and backjob tracking.
+                </p>
+              </div>
+            </div>
+
+            {/* Module 6 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">06</span>
+                  <h6 className="text-warning fw-bold mb-0">Quotation Engine & Formula Pricing</h6>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  Formal commercial quotation builder with <strong>per-item editable Markup %</strong> and configurable
+                  formula calculations. Masks internal tier labels on official customer-facing PDFs.
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">1-Click POS Conversion:</strong> Idempotent transfer into active POS
+                    cart with stock validation</li>
+                  <li>• <strong className="text-light">Formula Engine:</strong> Dynamically calculates gross margins, markup
+                    cuts, and taxes</li>
+                  <li>• <strong className="text-light">Full Sync:</strong> Automated status tracking and void
+                    synchronization across transactions</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Module 7 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">07</span>
+                  <h6 className="text-warning fw-bold mb-0">Custom PC Builder Matrix</h6>
+                </div>
+                <p className="small text-white-50 mb-0">
+                  Interactive rig configurator validating component availability (CPU, Motherboard, GPU, RAM, Storage,
+                  PSU, Chassis), single-transaction stock deduction, and builder commission attribution.
+                </p>
+              </div>
+            </div>
+
+            {/* Module 8 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">08</span>
+                  <h6 className="text-warning fw-bold mb-0">AR Financing & Installment Formulas</h6>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  In-house customer credit and 3rd-party installment financing (Home Credit, Credit Card) powered by <strong>settings-driven computation formulas</strong> for interest rates, term schedules, downpayments, and monthly amortization.
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">Amortization Formulas:</strong> Configurable monthly terms, financing fees, and float absorption calculations</li>
+                  <li>• <strong className="text-light">Collections & SOA:</strong> Statement of Account (SOA) printing, collection posting, and bad debt declaration</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Module 9 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">09</span>
+                  <h6 className="text-warning fw-bold mb-0">Warranty & RMA Management</h6>
+                </div>
+                <p className="small text-white-50 mb-0">
+                  Serial-linked warranty validation, supplier RMA dispatch tracking, customer replacement unit issuance,
+                  and warranty service history linked to original sales receipts.
+                </p>
+              </div>
+            </div>
+
+            {/* Module 10 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">10</span>
+                  <h6 className="text-warning fw-bold mb-0">Cash Box & Drawer Shifts</h6>
+                </div>
+                <p className="small text-white-50 mb-0">
+                  Shift drawer management: morning opening float, authorized cash in / cash out recording, day-end
+                  balancing, over/short variance logging, and immutable cash transaction audit.
+                </p>
+              </div>
+            </div>
+
+            {/* Module 11 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">11</span>
+                  <h6 className="text-warning fw-bold mb-0">Sales Incentives & Commissions</h6>
+                </div>
+                <p className="small text-white-50 mb-0">
+                  Configurable incentive percentage matrix: automated commission calculations per sales staff, repair
+                  technician, and PC builder with claim submission, approvals, and payout records.
+                </p>
+              </div>
+            </div>
+
+            {/* Module 12 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">12</span>
+                  <h6 className="text-warning fw-bold mb-0">Executive Analytics & Reports</h6>
+                </div>
+                <p className="small text-white-50 mb-0">
+                  6-Layer Executive business intelligence: real-time Profit & Loss (P&L), gross margin calculations, AR
+                  aging analysis, product profitability matrix, and one-click Excel (.xlsx) export.
+                </p>
+              </div>
+            </div>
+
+            {/* Module 13 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">13</span>
+                  <h6 className="text-warning fw-bold mb-0">Master Data & File Maintenance</h6>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  Centralized masterfile maintenance for complete enterprise catalog control: categories, brands, product models, serialized SKUs, and units of measure.
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">Entity Profiles:</strong> Suppliers & payment terms, customer credit limits, and branch locations</li>
+                  <li>• <strong className="text-light">RBAC Roles:</strong> Granular staff permissions, encoder audit tags, and branch assignments</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Module 14 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">14</span>
+                  <h6 className="text-warning fw-bold mb-0">Automated Database Backups & Recovery</h6>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  Mission-critical disaster recovery infrastructure safeguarding financial, inventory, and transaction records against data loss or server outages.
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">Automated Routines:</strong> Scheduled periodic PostgreSQL database dumps (<code>pg_dump</code>) & state snapshots</li>
+                  <li>• <strong className="text-light">Point-in-Time Recovery:</strong> One-click manual backup download and auditable rollback capability</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Module 15 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="p-3 rounded bg-dark border border-secondary h-100">
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <span className="badge bg-warning text-dark fw-bold">15</span>
+                  <h6 className="text-warning fw-bold mb-0">Settings & Formula Configuration Engine</h6>
+                </div>
+                <p className="small text-white-50 mb-2">
+                  Enterprise control panel eliminating hardcoded logic: owners dynamically customize formulas for markups, tiered prices, installment rates, and staff commissions.
+                </p>
+                <ul className="list-unstyled small text-secondary mb-0">
+                  <li>• <strong className="text-light">Dynamic Rates:</strong> Configurable percentage matrices for sales staff, repair technicians & PC builders</li>
+                  <li>• <strong className="text-light">Branch Settings:</strong> Receipt headers, VAT/tax parameters, and cash drawer variance thresholds</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Technical Challenges & Architecture */}
+          <h5 className="text-warning fw-bold mb-3">Enterprise Engineering Highlights & Data Integrity</h5>
+          <div className="p-3 rounded bg-dark border border-secondary">
+            <ul className="small text-white-50 mb-0 ps-3">
+              <li className="mb-2">
+                <strong className="text-warning">Atomic Database Transactions:</strong> Leveraged Prisma interactive
+                transactions (<code>prisma.$transaction</code>) ensuring multi-step inventory deductions, serial status
+                transitions, payment ledgers, and technician incentives succeed or fail together atomically.
+              </li>
+              <li className="mb-2">
+                <strong className="text-warning">Strict Multi-Branch Isolation & RBAC:</strong> Enforced backend
+                authorization restricting branch-scoped personnel (Cashiers, Technicians, Admins) strictly to their
+                active branch, while allowing Super Owners enterprise-wide governance.
+              </li>
+              <li className="mb-2">
+                <strong className="text-warning">Concurrency Control & Race Condition Prevention:</strong> Implemented
+                row-level locking (<code>SELECT ... FOR UPDATE</code>) on serialized items, transfer dispatches, and
+                credit collections to prevent race conditions during high-volume cashier traffic.
+              </li>
+              <li className="mb-0">
+                <strong className="text-warning">High-Throughput Keyboard-First UX:</strong> Engineered lightweight
+                debounced typeahead autocompletes with arrow key/Enter navigation and Omnisearch (Ctrl+K), maximizing
+                throughput for cashier and inventory encoders.
+              </li>
+            </ul>
+          </div>
+        
               </div>
             )}
 
