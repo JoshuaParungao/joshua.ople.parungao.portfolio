@@ -392,12 +392,10 @@ export function ProjectDetails({ activeModal, onClose }) {
               </div>
             )}
 
-                        {/* ARUNAFELTZ CLIENT SPECIFICATION */}
+            {/* ARUNAFELTZ CLIENT SPECIFICATION */}
             {activeModal === 'arunafeltz' && (
               <div>
-                <ProjectGallery id="arunafeltzCarousel" images={arunafeltzImages} />
-
-          {/* Physical Production Storefront Banner */}
+                {/* Physical Production Storefront Banner */}
           <div className="mb-4 text-center">
             <div className="position-relative overflow-hidden rounded-3 border border-warning shadow d-inline-block w-100"
               style={{ maxWidth: '720px', backgroundColor: '#000' }}>
