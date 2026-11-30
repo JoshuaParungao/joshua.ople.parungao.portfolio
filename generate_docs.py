@@ -133,6 +133,48 @@ def add_bullet(doc, strong_prefix, text):
     add_run(p, text, name="Calibri", size_pt=9.4, color=COLOR_DARK)
     return p
 
+def prepare_profile_crop():
+    from PIL import Image, ImageDraw
+    if not os.path.exists("public/image/profile.jpg"):
+        return None
+    im = Image.open('public/image/profile.jpg')
+    w, h = im.size
+
+    target_ratio = 98.0 / 116.0
+    crop_w = w
+    crop_h = int(crop_w / target_ratio)
+    if crop_h > h:
+        crop_h = h
+        crop_w = int(crop_h * target_ratio)
+
+    offset_y = int((h - crop_h) * 0.15)
+    offset_x = (w - crop_w) // 2
+
+    cropped = im.crop((offset_x, offset_y, offset_x + crop_w, offset_y + crop_h))
+    final_w, final_h = 392, 464
+    resized = cropped.resize((final_w, final_h), Image.Resampling.LANCZOS).convert('RGB')
+
+    radius = 24
+    mask = Image.new('L', (final_w, final_h), 0)
+    draw_mask = ImageDraw.Draw(mask)
+    draw_mask.rounded_rectangle([(0, 0), (final_w - 1, final_h - 1)], radius=radius, fill=255)
+
+    final_img = Image.new('RGB', (final_w, final_h), (255, 255, 255))
+    final_img.paste(resized, (0, 0), mask=mask)
+
+    border_draw = ImageDraw.Draw(final_img)
+    border_width = 8
+    border_draw.rounded_rectangle(
+        [(border_width // 2, border_width // 2), (final_w - 1 - border_width // 2, final_h - 1 - border_width // 2)],
+        radius=radius,
+        outline=(26, 54, 93),
+        width=border_width
+    )
+
+    out_path = 'public/image/profile_resume_crop.png'
+    final_img.save(out_path, 'PNG', quality=95)
+    return out_path
+
 # -------------------------------------------------------------
 # 1. BUILD RESUME DOCX
 # -------------------------------------------------------------
@@ -176,13 +218,16 @@ def build_resume():
     add_run(p_contact, " • Credly Transcript: ", name="Calibri", size_pt=9.2, color=COLOR_MUTED)
     add_run(p_contact, "credly.com/users/joshua-parungao.ople", name="Calibri", size_pt=9.2, color=COLOR_ACCENT)
 
-    # Right cell - Photo
+    # Right cell - Photo (Identical to web: cropped to face/shoulders with rounded corners and #1a365d border)
     c1 = header_tbl.rows[0].cells[1]
     p_pic = c1.paragraphs[0]
     p_pic.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    if os.path.exists("public/image/profile.jpg"):
+    crop_path = "public/image/profile_resume_crop.png"
+    if not os.path.exists(crop_path):
+        crop_path = prepare_profile_crop()
+    if crop_path and os.path.exists(crop_path):
         run_pic = p_pic.add_run()
-        run_pic.add_picture("public/image/profile.jpg", width=Inches(1.15), height=Inches(1.36))
+        run_pic.add_picture(crop_path, width=Inches(1.15), height=Inches(1.36))
 
     # Header bottom border line
     p_div = doc.add_paragraph()
@@ -370,6 +415,9 @@ def build_resume():
     doc.save("public/Joshua_O_Parungao_Resume.docx")
     doc.save("public/resume.docx")
     doc.save("Joshua_O_Parungao_Resume.docx")
+    if os.path.exists("dist"):
+        doc.save("dist/Joshua_O_Parungao_Resume.docx")
+        doc.save("dist/resume.docx")
     print("Resume docx successfully generated.")
 
 # -------------------------------------------------------------
@@ -624,6 +672,9 @@ def build_cv():
     doc.save("public/Joshua_O_Parungao_CV.docx")
     doc.save("public/cv.docx")
     doc.save("Joshua_O_Parungao_CV.docx")
+    if os.path.exists("dist"):
+        doc.save("dist/Joshua_O_Parungao_CV.docx")
+        doc.save("dist/cv.docx")
     print("CV docx successfully generated.")
 
 if __name__ == "__main__":
