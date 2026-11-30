@@ -305,7 +305,15 @@ def populate_cv(doc, comp):
     add_run(p_sum, "Enterprise Systems Architect", bold=True, color=COLOR_PRIMARY)
     add_run(p_sum, ", and ", color=COLOR_DARK)
     add_run(p_sum, "IT Support Specialist", bold=True, color=COLOR_PRIMARY)
-    add_run(p_sum, " with extensive hands-on expertise spanning production cloud ERP architecture, distributed offline-first desktop LAN applications, and institutional campus IT infrastructure maintenance. A consistent academic honor student (", color=COLOR_DARK)
+    add_run(p_sum, " with extensive hands-on expertise spanning production cloud ERP architecture, distributed offline-first desktop LAN applications, and institutional campus IT infrastructure maintenance. Highly adaptable to function as a ", color=COLOR_DARK)
+    add_run(p_sum, "Full-Stack Software Developer", bold=True, color=COLOR_PRIMARY)
+    add_run(p_sum, ", ", color=COLOR_DARK)
+    add_run(p_sum, "IT Support Specialist", bold=True, color=COLOR_PRIMARY)
+    add_run(p_sum, ", ", color=COLOR_DARK)
+    add_run(p_sum, "Systems Administrator", bold=True, color=COLOR_PRIMARY)
+    add_run(p_sum, ", or ", color=COLOR_DARK)
+    add_run(p_sum, "Technical Support Technician", bold=True, color=COLOR_PRIMARY)
+    add_run(p_sum, " based on the immediate operational needs and technology priorities of the company, leveraging proven experience in both complex software engineering and physical IT hardware/networking diagnostics. A consistent academic honor student (", color=COLOR_DARK)
     add_run(p_sum, "3x President's Lister, 1x Dean's Lister, University IT Quiz Bee Champion", bold=True, color=COLOR_PRIMARY)
     add_run(p_sum, ") holding accredited industry certifications in ", color=COLOR_DARK)
     add_run(p_sum, "Databases (Pearson VUE)", bold=True, color=COLOR_PRIMARY)
@@ -529,6 +537,12 @@ for idx, comp in enumerate(companies):
         master_cv_doc.add_page_break()
     populate_cv(master_cv_doc, comp)
 
-master_cv_doc.save("cv_per_company/ALL_19_CV_COMPILATION.docx")
-master_cv_doc.save("public/cv_per_company/ALL_19_CV_COMPILATION.docx")
-print("Saved ALL_19_CV_COMPILATION.docx successfully!")
+# Save Master Compilation of all 19 CVs
+try:
+    master_cv_doc.save("cv_per_company/ALL_19_CV_COMPILATION.docx")
+    master_cv_doc.save("public/cv_per_company/ALL_19_CV_COMPILATION.docx")
+    print("Saved ALL_19_CV_COMPILATION.docx successfully!")
+except PermissionError:
+    master_cv_doc.save("cv_per_company/ALL_19_CV_COMPILATION_V2.docx")
+    master_cv_doc.save("public/cv_per_company/ALL_19_CV_COMPILATION_V2.docx")
+    print("ALL_19_CV_COMPILATION.docx is open in Word; saved as ALL_19_CV_COMPILATION_V2.docx!")
