@@ -130,7 +130,7 @@ export function ProjectDetails({ activeModal, onClose }) {
                     </div>
                     <div className="flex-shrink-0">
                       <a
-                        href="http://i41hiagpd95rj79rh3habdao.187.77.131.56.sslip.io/?fbclid=IwY2xjawVz4clleHRuA2FlbQIxMABwZG9mBWJyaWQRMU1maDVQeGhWUHM0THUxRVpzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfGVMCciOB3Rv_8_DvLZvzVHWoOlqPAR48qTPXHbv9HH-jdL0cE06pzmwydiU_aem_XfZ-dxvXPPA5GOyx2bE6rA#flexibility"
+                        href="http://i41hiagpd95rj79rh3habdao.187.77.131.56.sslip.io/?from=portfolio"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-warning fw-bold text-dark d-inline-flex align-items-center gap-2 px-3 py-2 text-nowrap shadow"
@@ -2336,7 +2336,7 @@ export function ProjectDetails({ activeModal, onClose }) {
           <div className="modal-footer border-top border-secondary d-flex justify-content-between align-items-center">
             {activeModal === 'posynctify' ? (
               <a
-                href="http://i41hiagpd95rj79rh3habdao.187.77.131.56.sslip.io/?fbclid=IwY2xjawVz4clleHRuA2FlbQIxMABwZG9mBWJyaWQRMU1maDVQeGhWUHM0THUxRVpzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfGVMCciOB3Rv_8_DvLZvzVHWoOlqPAR48qTPXHbv9HH-jdL0cE06pzmwydiU_aem_XfZ-dxvXPPA5GOyx2bE6rA#flexibility"
+                href="http://i41hiagpd95rj79rh3habdao.187.77.131.56.sslip.io/?from=portfolio"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-warning fw-bold text-dark d-inline-flex align-items-center gap-1.5"
