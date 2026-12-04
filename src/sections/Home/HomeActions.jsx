@@ -19,6 +19,10 @@ export function HomeActions() {
       </div>
       <div className="text-white-50 mb-2 font-monospace">================ ENTERPRISE SYSTEM TELEMETRY ================</div>
       <div className="mb-2">
+        <div><strong className="text-warning">[CAPSTONE]</strong> POSynctify — Cloud POS &amp; Universal Business Management Platform (Live Demo)</div>
+        <div className="text-white-50 small ps-2">React 19 • Node.js • PostgreSQL • Prisma ORM • IndexedDB Offline-First • PayMongo QR Ph • Docker</div>
+      </div>
+      <div className="mb-2">
         <div><strong className="text-info">[FLAGSHIP 1]</strong> MedC Enterprise 3-App LAN Drugstore POS &amp; ERP (Active On-Premise)</div>
         <div className="text-white-50 small ps-2">Electron • React 18 • Express • SQLite WAL • PCS/BOX Unit Matrix • Batch FIFO Expiry • 3 Desktop Apps</div>
       </div>
@@ -49,6 +53,7 @@ export function HomeActions() {
         <div className="row g-1 small">
           <div className="col-sm-6"><span className="text-warning fw-bold">who is joshua</span> - Full developer &amp; technician summary</div>
           <div className="col-sm-6"><span className="text-warning fw-bold">projects</span> - List all flagship &amp; ongoing systems</div>
+          <div className="col-sm-6"><span className="text-warning fw-bold">posynctify</span> - POSynctify Capstone Cloud &amp; Offline-First POS</div>
           <div className="col-sm-6"><span className="text-warning fw-bold">medc</span> - MedC 3-App LAN Drugstore Suite</div>
           <div className="col-sm-6"><span className="text-warning fw-bold">arunafeltz</span> - Arunafeltz Multi-Branch Cloud POS &amp; ERP</div>
           <div className="col-sm-6"><span className="text-warning fw-bold">syncin</span> - Sync In Crypto Attendance Platform</div>
@@ -115,6 +120,7 @@ export function HomeActions() {
         <div className="small mb-2">
           <span className="text-warning fw-bold">► PRODUCTION SYSTEMS &amp; ACTIVE PORTFOLIO:</span>
           <div className="text-white-50 ps-2">
+            • <strong>POSynctify (Capstone):</strong> Universal Cloud &amp; Offline-First POS Platform (Live Demo)<br/>
             • <strong>MedC:</strong> 3-App Desktop LAN Drugstore POS &amp; Inventory Suite (Active On-Premise)<br/>
             • <strong>Arunafeltz:</strong> Multi-Branch Cloud POS &amp; Serialized ERP (Active Production)<br/>
             • <strong>Sync In:</strong> Cross-Platform Attendance with DSA SHA-256 Signatures (Active at UA)<br/>
@@ -135,6 +141,22 @@ export function HomeActions() {
 
     projects: () => (
       <div className="my-2">
+        {/* POSynctify Capstone */}
+        <div className="p-2 border border-warning rounded mb-2 bg-black">
+          <div className="d-flex justify-content-between align-items-center flex-wrap gap-1">
+            <span className="text-warning fw-bold">★ POSynctify — Cloud POS &amp; Universal Business Management Platform</span>
+            <span className="badge bg-primary text-white fw-bold">Featured Capstone</span>
+          </div>
+          <div className="text-white small mb-1">Next-gen offline-first Cloud POS &amp; business management system for retail, wholesale, and service enterprises.</div>
+          <div className="text-white-50 small mb-2">• Offline-First IndexedDB • PayMongo QR Ph • SMTP Warranty e-Receipts • Customer AR Financing • 6-Layer Analytics</div>
+          <div className="d-flex gap-2">
+            <a href="http://i41hiagpd95rj79rh3habdao.187.77.131.56.sslip.io/?from=portfolio" target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-primary py-0 px-2 fw-bold text-white">
+              Live Demo ↗
+            </a>
+            <a href="#projects" className="btn btn-sm btn-outline-warning py-0 px-2">Jump to Section ↓</a>
+          </div>
+        </div>
+
         {/* MedC */}
         <div className="p-2 border border-info rounded mb-2 bg-black">
           <div className="d-flex justify-content-between align-items-center flex-wrap gap-1">
@@ -223,6 +245,28 @@ export function HomeActions() {
           <a href="#projects" className="btn btn-sm btn-outline-light py-0 px-2 mt-1">
             View in Projects Section ↓
           </a>
+        </div>
+      </div>
+    ),
+
+    posynctify: () => (
+      <div className="p-2 border border-warning rounded bg-black my-1">
+        <div className="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+          <span className="text-warning fw-bold fs-6">POSynctify — Cloud POS &amp; Universal Business Management Platform</span>
+          <span className="badge bg-primary text-white">Featured Capstone</span>
+        </div>
+        <div className="text-white small mb-2">Universal Cloud Point of Sale &amp; Enterprise Management Capstone supporting both retail/wholesale and technical repair businesses.</div>
+        <div className="text-white-50 small mb-2">
+          • <strong>Resilience:</strong> Offline-first IndexedDB caching (Dexie.js) with automatic background PostgreSQL sync.<br/>
+          • <strong>Payments:</strong> PayMongo QR Ph digital payment integration with real-time webhook confirmation.<br/>
+          • <strong>Ledgers &amp; Analytics:</strong> Double-entry AR credit financing (3–24 mos), SMTP warranty e-receipts, and Six-Layer financial reports.<br/>
+          • <strong>Stack:</strong> React 19, Vite, Tailwind CSS, Node.js, Express, Prisma ORM, PostgreSQL, Docker, Coolify.
+        </div>
+        <div className="d-flex flex-wrap gap-2">
+          <a href="http://i41hiagpd95rj79rh3habdao.187.77.131.56.sslip.io/?from=portfolio" target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-primary py-0 px-2 fw-bold text-white">
+            Launch Live Demo ↗
+          </a>
+          <a href="#projects" className="btn btn-sm btn-outline-warning py-0 px-2">View in Projects Section ↓</a>
         </div>
       </div>
     ),
@@ -658,7 +702,7 @@ export function HomeActions() {
         <div className="terminal-footer d-flex flex-wrap align-items-center justify-content-between gap-2">
           <div className="d-flex flex-wrap align-items-center gap-1">
             <span className="text-secondary small me-1" style={{ fontSize: '0.75rem' }}>Commands:</span>
-            {['help', 'who is joshua', 'projects', 'oclear', 'uamesh', 'syncin', 'stack', 'clear'].map(cmd => (
+            {['help', 'who is joshua', 'projects', 'posynctify', 'oclear', 'uamesh', 'syncin', 'stack', 'clear'].map(cmd => (
               <button
                 key={cmd}
                 type="button"

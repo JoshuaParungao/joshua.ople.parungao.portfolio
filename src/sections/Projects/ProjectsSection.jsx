@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ProjectCard } from './ProjectCard';
 import { ProjectDetails } from './ProjectDetails';
 import { portfolioConfig } from '../../config/portfolioConfig';
+import posynctifyLogo from '../../assets/images/projects/posynctify/posynctify-logo.jpg';
 import syncinLogo from '../../assets/images/projects/syncin/syncin-logo.png';
 import uameshLogo from '../../assets/images/projects/uamesh/ua-logo.png';
 import oclearLogo from '../../assets/images/projects/oclear/logo.png';
@@ -16,6 +17,29 @@ export function ProjectsSection() {
       <h2 className="mb-4">Projects</h2>
 
       <div className="row g-4">
+        {/* Featured Capstone: POSynctify — Cloud Point of Sale & Universal Business Management Platform */}
+        <div className="col-12">
+          <ProjectCard
+            isFeatured
+            badge="⭐ FEATURED CAPSTONE SYSTEM"
+            secondaryBadges={[
+              { text: 'ACADEMIC CAPSTONE & PRODUCTION', class: 'bg-primary text-white fw-bold' },
+              { text: '● LIVE CLOUD DEMO', class: 'bg-success text-white fw-bold' },
+              { text: 'Cloud & Offline-First POS', class: 'bg-secondary' }
+            ]}
+            title={flagships.posynctify.title}
+            description={flagships.posynctify.description}
+            imageSrc={posynctifyLogo}
+            imageAlt="POSynctify Cloud POS & Universal Business Management Platform"
+            tags={flagships.posynctify.stack}
+            actionBtnText="Explore Full Specs & Architecture"
+            onActionClick={() => setActiveModal('posynctify')}
+            liveDemoLink="http://i41hiagpd95rj79rh3habdao.187.77.131.56.sslip.io/?from=portfolio"
+            liveDemoText="Live Demo ↗"
+            variant="warning"
+          />
+        </div>
+
         {/* 1. MedC — Enterprise LAN-Based Drugstore POS, Expiry Tracking & Inventory ERP */}
         <div className="col-12 col-lg-6">
           <ProjectCard
