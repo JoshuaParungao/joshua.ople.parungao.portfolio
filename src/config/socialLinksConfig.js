@@ -1,21 +1,9 @@
 export const socialLinks = [
   {
-    name: '0961-038-8378',
-    url: 'tel:09610388378',
-    iconClass: 'bi bi-telephone-fill',
-    label: '0961-038-8378'
-  },
-  {
     name: '0905-221-7707',
     url: 'tel:09052217707',
-    iconClass: 'bi bi-phone-fill',
+    iconClass: 'bi bi-telephone-fill',
     label: '0905-221-7707'
-  },
-  {
-    name: '0963-309-8692',
-    url: 'tel:09633098692',
-    iconClass: 'bi bi-telephone-outbound-fill',
-    label: '0963-309-8692'
   },
   {
     name: 'Email',

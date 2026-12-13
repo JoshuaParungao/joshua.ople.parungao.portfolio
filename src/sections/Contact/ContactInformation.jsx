@@ -2,9 +2,7 @@ import React from 'react';
 
 export function ContactInformation() {
   const phoneNumbers = [
-    { number: '0961-038-8378', tel: '09610388378', network: 'Smart' },
-    { number: '0905-221-7707', tel: '09052217707', network: 'Globe' },
-    { number: '0963-309-8692', tel: '09633098692', network: 'Smart / TNT' }
+    { number: '0905-221-7707', tel: '09052217707', network: 'Globe' }
   ];
 
   return (

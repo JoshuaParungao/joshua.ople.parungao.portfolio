@@ -136,7 +136,7 @@ export function HomeActions() {
 
         <div className="pt-2 border-top border-secondary d-flex justify-content-between align-items-center flex-wrap gap-2">
           <span className="text-white-50 small">
-            Mobile: <a href="tel:09610388378" className="text-warning text-decoration-underline">0961-038-8378</a> &bull; <a href="tel:09052217707" className="text-warning text-decoration-underline">0905-221-7707</a> &bull; <a href="tel:09633098692" className="text-warning text-decoration-underline">0963-309-8692</a>
+            Mobile: <a href="tel:09052217707" className="text-warning text-decoration-underline">0905-221-7707</a>
           </span>
           <span className="badge bg-black border border-success text-success">Open for Freelance Projects</span>
         </div>
@@ -419,7 +419,7 @@ export function HomeActions() {
       <div className="ps-2 py-1">
         <div className="text-warning fw-bold">Communication Channels:</div>
         <div>• Location: Pampanga, Philippines</div>
-        <div>• Mobile / Tel: <a href="tel:09610388378" className="text-warning text-decoration-underline">0961-038-8378</a> &bull; <a href="tel:09052217707" className="text-warning text-decoration-underline">0905-221-7707</a> &bull; <a href="tel:09633098692" className="text-warning text-decoration-underline">0963-309-8692</a></div>
+        <div>• Mobile / Tel: <a href="tel:09052217707" className="text-warning text-decoration-underline">0905-221-7707</a></div>
         <div>• Email: <a href="mailto:davensitsolutions@gmail.com" className="text-warning text-decoration-underline">davensitsolutions@gmail.com</a></div>
         <div>• Facebook: <a href="https://www.facebook.com/parungao.joshua.ople" target="_blank" rel="noreferrer" className="text-warning text-decoration-underline">fb.com/parungao.joshua.ople</a></div>
         <div>• Instagram: <a href="https://www.instagram.com/joshua.parungao/" target="_blank" rel="noreferrer" className="text-warning text-decoration-underline">@joshua.parungao</a></div>
