@@ -17,6 +17,31 @@ export function HomeProfile() {
           }}
         />
       </div>
+      <div className="mb-2 d-flex justify-content-center justify-content-lg-start">
+        <span
+          className="badge rounded-pill d-inline-flex align-items-center gap-2 px-3 py-2 fw-bold"
+          style={{
+            background: 'rgba(25, 135, 84, 0.16)',
+            border: '1px solid #22c55e',
+            color: '#4ade80',
+            fontSize: '0.76rem',
+            letterSpacing: '0.5px',
+            boxShadow: '0 0 12px rgba(34, 197, 94, 0.25)'
+          }}
+        >
+          <span
+            style={{
+              width: '8px',
+              height: '8px',
+              borderRadius: '50%',
+              backgroundColor: '#22c55e',
+              display: 'inline-block',
+              boxShadow: '0 0 8px #22c55e'
+            }}
+          />
+          AVAILABLE FOR FREELANCE &bull; CUSTOM SYSTEM DEVELOPMENT
+        </span>
+      </div>
       <h1 className="mb-1" style={{ fontSize: '2.3rem' }}>{author.name}</h1>
       <div className="text-warning fw-bold mb-2" style={{ fontSize: '1.15rem', letterSpacing: '0.5px' }}>
         {author.title}
@@ -24,6 +49,24 @@ export function HomeProfile() {
       <p className="text-white-50 small mb-3" style={{ lineHeight: '1.6' }}>
         {author.bio}
       </p>
+
+      {/* Direct Freelance Call-to-Action */}
+      <div className="mb-3 d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+        <a
+          href="#contact"
+          className="btn btn-warning btn-sm fw-bold text-dark px-3 py-2 rounded shadow-sm d-inline-flex align-items-center gap-2"
+        >
+          <i className="bi bi-code-slash" />
+          <span>Hire Me / Build Your System</span>
+        </a>
+        <a
+          href="#projects"
+          className="btn btn-outline-warning btn-sm fw-bold px-3 py-2 rounded d-inline-flex align-items-center gap-2"
+        >
+          <i className="bi bi-layers-fill" />
+          <span>View Built Systems ↓</span>
+        </a>
+      </div>
 
       {/* Verified Credly Digital Badges */}
       <div className="mb-3 d-flex justify-content-center justify-content-lg-start">
@@ -77,15 +120,15 @@ export function HomeProfile() {
         </a>
       </div>
 
-      {/* Dual Expertise Skill Badges: Software Engineering + IT Support & Technician */}
+      {/* Dual Expertise Skill Badges: Custom Software Engineering + IT Support & Technician */}
       <div className="d-flex flex-wrap gap-1 justify-content-center justify-content-lg-start">
+        <span className="badge bg-black border border-warning text-warning">Any Custom System</span>
+        <span className="badge bg-black border border-warning text-warning">Web &bull; Mobile &bull; Desktop</span>
         <span className="badge bg-black border border-warning text-warning">Cloud POS &amp; ERP</span>
-        <span className="badge bg-dark border border-secondary text-light">Full-Stack Dev</span>
-        <span className="badge bg-black border border-info text-info">IT Support &amp; Helpdesk</span>
-        <span className="badge bg-black border border-info text-info">PC &amp; Laptop Hardware Repair</span>
-        <span className="badge bg-black border border-info text-info">CCTV Surveillance</span>
-        <span className="badge bg-black border border-info text-info">Printer Servicing</span>
-        <span className="badge bg-black border border-info text-info">LAN &amp; Networking</span>
+        <span className="badge bg-dark border border-secondary text-light">Full-Stack Freelancer</span>
+        <span className="badge bg-dark border border-secondary text-light">API &amp; AI Automation</span>
+        <span className="badge bg-black border border-info text-info">IT Support &amp; Networking</span>
+        <span className="badge bg-black border border-info text-info">PC / CCTV / Printers</span>
         <span className="badge bg-dark border border-secondary text-light">PostgreSQL</span>
       </div>
     </div>

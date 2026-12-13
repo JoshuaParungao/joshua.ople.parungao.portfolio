@@ -18,6 +18,10 @@ export function HomeActions() {
         <span className="text-light">./system-profile --inspect --flagships</span>
       </div>
       <div className="text-white-50 mb-2 font-monospace">================ ENTERPRISE SYSTEM TELEMETRY ================</div>
+      <div className="mb-2 p-2 rounded border border-success bg-black small">
+        <span className="text-success fw-bold">● FREELANCE STATUS: OPEN FOR PROJECTS</span>
+        <div className="text-light">End-to-End Custom Software Development — Web Apps • Mobile Apps • Desktop LAN Suites • Cloud POS &amp; ERPs • Booking Portals • AI Automation</div>
+      </div>
       <div className="mb-2">
         <div><strong className="text-warning">[CAPSTONE]</strong> POSynctify — Cloud POS &amp; Universal Business Management Platform (Live Demo)</div>
         <div className="text-white-50 small ps-2">React 19 • Node.js • PostgreSQL • Prisma ORM • IndexedDB Offline-First • PayMongo QR Ph • Docker</div>
@@ -79,11 +83,11 @@ export function HomeActions() {
           <span className="text-warning fw-bold fs-6">
             <i className="bi bi-person-badge-fill me-1"></i> JOSHUA OPLE PARUNGAO
           </span>
-          <span className="badge bg-warning text-dark fw-bold">Full-Stack Architect &amp; IT Support Specialist</span>
+          <span className="badge bg-warning text-dark fw-bold">Freelance Full-Stack Developer &amp; Systems Architect</span>
         </div>
 
         <div className="text-light small mb-2" style={{ lineHeight: '1.6' }}>
-          Hardworking and persistent Full-Stack Software Developer, Enterprise Systems Architect, and Hands-on IT Support Specialist. Graduating BSIT student at the University of the Assumption with consistent academic honors (3x President&apos;s Lister, 1x Dean&apos;s Lister, and IT Quiz Bee Champion).
+          Independent Freelance Full-Stack Software Developer, Custom Systems Architect, and Hands-on IT Support Specialist capable of building any custom web, mobile, desktop, or enterprise business system end-to-end. Studied Bachelor of Science in Information Technology (BSIT) at the University of the Assumption with consistent academic honors (3x President&apos;s Lister, 1x Dean&apos;s Lister, and IT Quiz Bee Champion).
         </div>
 
         <div className="row g-2 small mb-2">
@@ -134,7 +138,7 @@ export function HomeActions() {
           <span className="text-white-50 small">
             Mobile: <a href="tel:09610388378" className="text-warning text-decoration-underline">0961-038-8378</a> &bull; <a href="tel:09052217707" className="text-warning text-decoration-underline">0905-221-7707</a> &bull; <a href="tel:09633098692" className="text-warning text-decoration-underline">0963-309-8692</a>
           </span>
-          <span className="badge bg-black border border-info text-info">UA OMISS Student Apprentice</span>
+          <span className="badge bg-black border border-success text-success">Open for Freelance Projects</span>
         </div>
       </div>
     ),
@@ -384,9 +388,9 @@ export function HomeActions() {
     about: () => (
       <div className="ps-2 py-1">
         <div className="text-warning fw-bold">Joshua Parungao</div>
-        <div className="text-white-50">Full-Stack Software Developer, Systems Architect &amp; IT Support Specialist</div>
+        <div className="text-white-50">Freelance Full-Stack Software Developer, Custom Systems Architect &amp; IT Support Specialist</div>
         <div className="text-light small mt-1">
-          Specialized in architecting high-performance cloud ERPs, offline-first LAN desktop applications, and transactional databases, paired with extensive hands-on expertise in computer/laptop hardware repair, CCTV deployment, printer servicing, and LAN administration.
+          Independent freelance developer capable of building any custom software system from scratch to production — web apps, mobile apps, offline-first desktop LAN suites, cloud ERPs, POS platforms, booking portals, and AI automation — paired with hands-on expertise in computer/laptop hardware repair, CCTV deployment, printer servicing, and LAN administration.
         </div>
       </div>
     ),
@@ -405,7 +409,7 @@ export function HomeActions() {
     education: () => (
       <div className="ps-2 py-1">
         <div className="text-warning fw-bold">University of the Assumption</div>
-        <div className="text-light">Bachelor of Science in Information Technology (BSIT) — <span className="text-warning">Graduating Student</span></div>
+        <div className="text-light">Studied <span className="text-warning">Bachelor of Science in Information Technology (BSIT)</span></div>
         <div className="text-white-50 small">Specialization in Enterprise Software Engineering, Database Administration, and Network Systems Operations.</div>
         <div className="text-warning small mt-1">Honors: 3x President&apos;s Lister (PL) • 1x Dean&apos;s Lister (DL) • InnovaIT 2025 Leadership Award • IT Quiz Showdown &amp; Design Dynamo (3rd Place) • IT Quiz Bee Champion</div>
       </div>

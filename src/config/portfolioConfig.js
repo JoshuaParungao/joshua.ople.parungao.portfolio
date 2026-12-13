@@ -1,28 +1,28 @@
 export const portfolioConfig = {
   author: {
     name: 'Joshua Parungao',
-    title: 'Full-Stack Software Developer, Systems Architect & IT Support Specialist',
-    bio: 'Specializing in mission-critical Cloud ERPs, POS architecture, and database engineering, paired with hands-on expertise in IT support, PC & laptop hardware repair, LAN network infrastructure, CCTV systems, and peripheral maintenance.',
-    extendedBio: 'I am a hardworking and persistent Full-Stack Software Developer, IT Support Specialist, and graduating BSIT student at the University of the Assumption. I specialize in modern web development, relational database architecture, and enterprise cloud systems (React, Node.js, PostgreSQL, Prisma), complemented by extensive hands-on expertise as an IT technician in computer & laptop hardware diagnostics, local area network (LAN) administration, CCTV surveillance deployment, printer maintenance, and 5+ years of creative multimedia leadership.',
+    title: 'Freelance Full-Stack Software Developer & Custom Systems Architect',
+    bio: 'Independent freelance developer who builds any custom system from scratch to deployment — Web Apps, Mobile Apps, Desktop Software, Cloud ERPs, POS, Inventory, Booking Portals, and AI Automation — backed by hands-on IT support & infrastructure expertise.',
+    extendedBio: 'I am a Freelance Full-Stack Software Developer, Custom Systems Architect, and IT Support Specialist who studied Bachelor of Science in Information Technology (BSIT) at the University of the Assumption. I develop any custom software or business system end-to-end — including web applications, mobile apps, offline-first desktop suites, Cloud ERPs, POS platforms, booking & patient portals, and automated workflows (React, React Native, Electron, Node.js, Python/Django, PostgreSQL, Prisma) — complemented by hands-on IT expertise in computer & laptop hardware diagnostics, LAN administration, CCTV deployment, printer maintenance, and 5+ years of creative multimedia leadership.',
     location: 'Pampanga, Philippines',
     phones: ['0961-038-8378', '0905-221-7707', '0963-309-8692'],
     email: 'davensitsolutions@gmail.com',
     education: {
       institution: 'University of the Assumption',
       degree: 'Bachelor of Science in Information Technology (BSIT)',
-      status: 'Graduating Student',
+      status: 'BSIT Program',
       honors: [
         "President's Lister (PL) — 1st Year 1st Sem (SNC)",
         "President's Lister (PL) — 2nd Year 1st Sem (UA)",
         "President's Lister (PL) — 2nd Year 2nd Sem (UA)",
         "Dean's Lister (DL) — 3rd Year 1st Sem (UA)"
       ],
-      description: 'Graduating student at the University of the Assumption with consistent academic honors (3x President\'s Lister, 1x Dean\'s Lister), developing high-level proficiencies in enterprise software engineering, distributed computer networking, relational database engineering, and IT systems operations.'
+      description: 'Studied Bachelor of Science in Information Technology (BSIT) at the University of the Assumption with consistent academic honors (3x President\'s Lister, 1x Dean\'s Lister), building strong proficiencies in enterprise software engineering, distributed computer networking, relational database engineering, and IT systems operations.'
     },
     experience: {
-      title: 'Student Apprentice, Systems Developer & IT Hardware Specialist',
+      title: 'Freelance Full-Stack Developer, Custom Systems Builder & IT Specialist',
       duration: 'Active 2024 – Present (5+ Years Creative & Tech)',
-      description: 'Active apprentice at the University of the Assumption OMISS handling network infrastructure, computer diagnostics, and UA Mesh web app deployment, alongside freelance systems development, computer/laptop repairs, CCTV & printer maintenance, and creative multimedia leadership.'
+      description: 'Independent freelance developer building production web, mobile, and desktop software systems for commercial clients, alongside institutional IT systems deployment at UA OMISS, computer/laptop repairs, CCTV & printer maintenance, and creative multimedia leadership.'
     }
   },
   flagships: {
